@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-27 Sun 10:11 -->
+<!-- 2026-12-27 Sun 10:20 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BasisSetCorrection</title>
@@ -272,31 +272,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org451dda8">1. Brief description</a></li>
-<li><a href="#org1eaa8de">2. Algorithm call</a></li>
-<li><a href="#org11eaf35">3. Algorithm input</a></li>
-<li><a href="#org723f695">4. Algorithm output</a>
+<li><a href="#org6adf156">1. Brief description</a></li>
+<li><a href="#orgbeb1ce3">2. Algorithm call</a></li>
+<li><a href="#org333af33">3. Algorithm input</a></li>
+<li><a href="#org654b89c">4. Algorithm output</a>
 <ul>
-<li><a href="#org3dacc12">4.1. Sample <code>stdout</code></a></li>
+<li><a href="#org201ec56">4.1. Sample <code>stdout</code></a></li>
 </ul>
 </li>
-<li><a href="#orgaca8252">5. Sample <code>yaml</code> output</a></li>
-<li><a href="#orge34f1e5">6. Computational complexity</a></li>
-<li><a href="#orgb633463">7. Theory</a></li>
-<li><a href="#org570fd65">8. Literature</a></li>
+<li><a href="#orgab63e7f">5. Sample <code>yaml</code> output</a></li>
+<li><a href="#orgee73315">6. Computational complexity</a></li>
+<li><a href="#org88d3d4e">7. Theory</a></li>
+<li><a href="#org30d3384">8. Literature</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org451dda8" class="outline-2">
-<h2 id="org451dda8"><span class="section-number-2">1.</span> <a href="#org451dda8">Brief description</a></h2>
+<div id="outline-container-org6adf156" class="outline-2">
+<h2 id="org6adf156"><span class="section-number-2">1.</span> <a href="#org6adf156">Brief description</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This algorithm evaluates a correction to the basis-set-incompeteness error (BSIE) of CCSD correlation energies.
 </p>
 </div>
 </div>
-<div id="outline-container-org1eaa8de" class="outline-2">
-<h2 id="org1eaa8de"><span class="section-number-2">2.</span> <a href="#org1eaa8de">Algorithm call</a></h2>
+<div id="outline-container-orgbeb1ce3" class="outline-2">
+<h2 id="orgbeb1ce3"><span class="section-number-2">2.</span> <a href="#orgbeb1ce3">Algorithm call</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 A typical input file snippet to call the <code>BasisSetCorrection</code> algorithm is given below.
@@ -317,10 +317,10 @@ A typical input file snippet to call the <code>BasisSetCorrection</code> algorit
 </div>
 </div>
 </div>
-<div id="outline-container-org11eaf35" class="outline-2">
-<h2 id="org11eaf35"><span class="section-number-2">3.</span> <a href="#org11eaf35">Algorithm input</a></h2>
+<div id="outline-container-org333af33" class="outline-2">
+<h2 id="org333af33"><span class="section-number-2">3.</span> <a href="#org333af33">Algorithm input</a></h2>
 <div class="outline-text-2" id="text-3">
-<table id="orgc7eda82" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="org7eb1fb0" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> Input keywords</caption>
 
 <colgroup>
@@ -368,16 +368,16 @@ A typical input file snippet to call the <code>BasisSetCorrection</code> algorit
 </table>
 </div>
 </div>
-<div id="outline-container-org723f695" class="outline-2">
-<h2 id="org723f695"><span class="section-number-2">4.</span> <a href="#org723f695">Algorithm output</a></h2>
+<div id="outline-container-org654b89c" class="outline-2">
+<h2 id="org654b89c"><span class="section-number-2">4.</span> <a href="#org654b89c">Algorithm output</a></h2>
 <div class="outline-text-2" id="text-4">
 <p>
 The output of the algorithm is the CCSD BSIE correction. This energy contains
 the 2nd-order energy correction and a pair-specific contribution that accounts for the BSIE of the particle-particle ladder term (see theory).
 </p>
 </div>
-<div id="outline-container-org3dacc12" class="outline-3">
-<h3 id="org3dacc12"><span class="section-number-3">4.1.</span> <a href="#org3dacc12">Sample <code>stdout</code></a></h3>
+<div id="outline-container-org201ec56" class="outline-3">
+<h3 id="org201ec56"><span class="section-number-3">4.1.</span> <a href="#org201ec56">Sample <code>stdout</code></a></h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Below an example standard output stream is shown for a successful run.
@@ -392,8 +392,8 @@ realtime 0.080797438 s
 </div>
 </div>
 </div>
-<div id="outline-container-orgaca8252" class="outline-2">
-<h2 id="orgaca8252"><span class="section-number-2">5.</span> <a href="#orgaca8252">Sample <code>yaml</code> output</a></h2>
+<div id="outline-container-orgab63e7f" class="outline-2">
+<h2 id="orgab63e7f"><span class="section-number-2">5.</span> <a href="#orgab63e7f">Sample <code>yaml</code> output</a></h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Below an example <code>yaml</code> output stream is shown for a successful run.
@@ -413,8 +413,8 @@ Below an example <code>yaml</code> output stream is shown for a successful run.
 </div>
 </div>
 </div>
-<div id="outline-container-orge34f1e5" class="outline-2">
-<h2 id="orge34f1e5"><span class="section-number-2">6.</span> <a href="#orge34f1e5">Computational complexity</a></h2>
+<div id="outline-container-orgee73315" class="outline-2">
+<h2 id="orgee73315"><span class="section-number-2">6.</span> <a href="#orgee73315">Computational complexity</a></h2>
 <div class="outline-text-2" id="text-6">
 <p>
 This algorithm is a post-processing algorithm. However, the 2nd-order
@@ -424,8 +424,8 @@ energy calculation.
 </p>
 </div>
 </div>
-<div id="outline-container-orgb633463" class="outline-2">
-<h2 id="orgb633463"><span class="section-number-2">7.</span> <a href="#orgb633463">Theory</a></h2>
+<div id="outline-container-org88d3d4e" class="outline-2">
+<h2 id="org88d3d4e"><span class="section-number-2">7.</span> <a href="#org88d3d4e">Theory</a></h2>
 <div class="outline-text-2" id="text-7">
 <p>
 This algorithm evaluates a correction to the basis-set-incompleteness error (BSIE)
@@ -450,8 +450,8 @@ correction and the ppl-correction-term.
 </p>
 </div>
 </div>
-<div id="outline-container-org570fd65" class="outline-2">
-<h2 id="org570fd65"><span class="section-number-2">8.</span> <a href="#org570fd65">Literature</a></h2>
+<div id="outline-container-org30d3384" class="outline-2">
+<h2 id="org30d3384"><span class="section-number-2">8.</span> <a href="#org30d3384">Literature</a></h2>
 <div class="outline-text-2" id="text-8">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Irmler, Andreas, Alejandro Gallo, and Andreas Grüneis. 2021. “Focal-Point Approach with Pair-Specific Cusp Correction for Coupled-Cluster Theory.” <i>The Journal of Chemical Physics</i> 154 (June): 234103. doi:<a href="https://doi.org/10.1063/5.0050054">10.1063/5.0050054</a>.</div>
@@ -460,7 +460,7 @@ correction and the ppl-correction-term.
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-27 Sun 10:11</p>
+<p class="date">Created: 2026-12-27 Sun 10:20</p>
 </div>
 </body>
 </html>

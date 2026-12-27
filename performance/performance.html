@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-27 Sun 10:11 -->
+<!-- 2026-12-27 Sun 10:20 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Performance and compute resources</title>
@@ -304,10 +304,10 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5bbe6b8">1. Generating the input file</a></li>
-<li><a href="#org62eda5a">2. Dry and full calculation</a></li>
-<li><a href="#org8318f3f">3. Exploited benchmarks</a></li>
-<li><a href="#org613dfaa">4. Literature</a></li>
+<li><a href="#orgbf957b8">1. Generating the input file</a></li>
+<li><a href="#orgc380c40">2. Dry and full calculation</a></li>
+<li><a href="#orge15f94f">3. Exploited benchmarks</a></li>
+<li><a href="#org594986e">4. Literature</a></li>
 </ul>
 </div>
 </div>
@@ -335,8 +335,8 @@ memory consumptions of the calculation. Thereafter, a full calculation can be
 performed to examine the performance on the target system. Note that the
 performance depends heavily on the hardware, network, compilers, and libraries.
 </p>
-<div id="outline-container-org5bbe6b8" class="outline-2">
-<h2 id="org5bbe6b8"><span class="section-number-2">1.</span> <a href="#org5bbe6b8">Generating the input file</a></h2>
+<div id="outline-container-orgbf957b8" class="outline-2">
+<h2 id="orgbf957b8"><span class="section-number-2">1.</span> <a href="#orgbf957b8">Generating the input file</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The only input required are the dimensions of the desired calculation.  It is
@@ -394,8 +394,8 @@ A full input file for a CCSD calculation can be found at
 </p>
 </div>
 </div>
-<div id="outline-container-org62eda5a" class="outline-2">
-<h2 id="org62eda5a"><span class="section-number-2">2.</span> <a href="#org62eda5a">Dry and full calculation</a></h2>
+<div id="outline-container-orgc380c40" class="outline-2">
+<h2 id="orgc380c40"><span class="section-number-2">2.</span> <a href="#orgc380c40">Dry and full calculation</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The generated input file can either be used in a dry calculation (running a
@@ -456,8 +456,8 @@ The full calculation is called by the following command:
 </div>
 </div>
 </div>
-<div id="outline-container-org8318f3f" class="outline-2">
-<h2 id="org8318f3f"><span class="section-number-2">3.</span> <a href="#org8318f3f">Exploited benchmarks</a></h2>
+<div id="outline-container-orge15f94f" class="outline-2">
+<h2 id="orge15f94f"><span class="section-number-2">3.</span> <a href="#orge15f94f">Exploited benchmarks</a></h2>
 <div class="outline-text-2" id="text-3">
 <p>
 We have examined the performance of <code>Cc4s</code> on two different clusters both using
@@ -466,7 +466,7 @@ For the weak scaling benchmark the number of occupied orbitals was increased wit
 The number of virtuals per occupied was set to 12 in all calculations. The number of field variables per virtual
 was kept almost constant at a value of around 3.5.
 </p>
-<table id="orge124f3c" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orga1507c2" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> Weak scaling of CCSD on Irene with Intel Skylake 8168 CPUs.</caption>
 
 <colgroup>
@@ -540,7 +540,7 @@ was kept almost constant at a value of around 3.5.
 </tbody>
 </table>
 
-<table id="org39c057e" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="org2832221" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 2:</span> Weak scaling of CCSD on raven with Intel CascadeLake 9242 CPUs.</caption>
 
 <colgroup>
@@ -630,7 +630,7 @@ was kept almost constant at a value of around 3.5.
 </tbody>
 </table>
 
-<table id="orgd651a02" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orga3587e9" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 3:</span> Strong scaling on of CCSD raven \(N_o=123\), \(N_v=1114\), \(N_F=2000\)</caption>
 
 <colgroup>
@@ -717,8 +717,8 @@ was kept almost constant at a value of around 3.5.
 </table>
 </div>
 </div>
-<div id="outline-container-org613dfaa" class="outline-2">
-<h2 id="org613dfaa"><span class="section-number-2">4.</span> <a href="#org613dfaa">Literature</a></h2>
+<div id="outline-container-org594986e" class="outline-2">
+<h2 id="org594986e"><span class="section-number-2">4.</span> <a href="#org594986e">Literature</a></h2>
 <div class="outline-text-2" id="text-4">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Irmler, Andreas, Alejandro Gallo, and Andreas Grüneis. 2021. “Focal-Point Approach with Pair-Specific Cusp Correction for Coupled-Cluster Theory.” <i>The Journal of Chemical Physics</i> 154 (June): 234103. doi:<a href="https://doi.org/10.1063/5.0050054">10.1063/5.0050054</a>.</div>
@@ -727,7 +727,7 @@ was kept almost constant at a value of around 3.5.
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-27 Sun 10:11</p>
+<p class="date">Created: 2026-12-27 Sun 10:20</p>
 </div>
 </body>
 </html>

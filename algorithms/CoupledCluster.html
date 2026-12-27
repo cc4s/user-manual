@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-27 Sun 10:11 -->
+<!-- 2026-12-27 Sun 10:20 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>CoupledCluster</title>
@@ -304,9 +304,9 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfee46f6">1. Brief description</a></li>
-<li><a href="#orgf520479">2. Algorithm call</a></li>
-<li><a href="#orgf212f82">3. Algorithm input</a>
+<li><a href="#org3ead0c7">1. Brief description</a></li>
+<li><a href="#org3a4f5a3">2. Algorithm call</a></li>
+<li><a href="#org86c334f">3. Algorithm input</a>
 <ul>
 <li><a href="#method">3.1. method</a></li>
 <li><a href="#linearized">3.2. linearzied</a></li>
@@ -317,31 +317,31 @@
 <li><a href="#initialAmplitude">3.7. initialAmplitudes</a></li>
 <li><a href="#mixer">3.8. mixer</a>
 <ul>
-<li><a href="#org13114e4">3.8.1. DiisMixer</a></li>
-<li><a href="#org757be51">3.8.2. LinearMixer</a></li>
+<li><a href="#org3970944">3.8.1. DiisMixer</a></li>
+<li><a href="#org77ad5c8">3.8.2. LinearMixer</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgdc8c852">4. Algorithm output</a>
+<li><a href="#org462e66e">4. Algorithm output</a>
 <ul>
-<li><a href="#org6423605">4.1. Sample <code>stdout</code></a></li>
+<li><a href="#orga44d318">4.1. Sample <code>stdout</code></a></li>
 </ul>
 </li>
-<li><a href="#org9090619">5. Sample <code>yaml</code> output</a></li>
-<li><a href="#orgb34dff3">6. Computational complexity</a></li>
-<li><a href="#orgfbf642f">7. Theory</a>
+<li><a href="#org93d13e2">5. Sample <code>yaml</code> output</a></li>
+<li><a href="#org6c3ab34">6. Computational complexity</a></li>
+<li><a href="#org480b00c">7. Theory</a>
 <ul>
-<li><a href="#org89363ec">7.1. Coupled-Cluster Singles Doubles (<code>Ccsd</code>)</a></li>
-<li><a href="#orge693085">7.2. Direct-Ring Couple-Cluster Doubles (<code>Drccd</code>)</a></li>
+<li><a href="#org58056ab">7.1. Coupled-Cluster Singles Doubles (<code>Ccsd</code>)</a></li>
+<li><a href="#org247473f">7.2. Direct-Ring Couple-Cluster Doubles (<code>Drccd</code>)</a></li>
 </ul>
 </li>
-<li><a href="#orgc17790a">8. Literature</a></li>
+<li><a href="#org2a995a1">8. Literature</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfee46f6" class="outline-2">
-<h2 id="orgfee46f6"><span class="section-number-2">1.</span> <a href="#orgfee46f6">Brief description</a></h2>
+<div id="outline-container-org3ead0c7" class="outline-2">
+<h2 id="org3ead0c7"><span class="section-number-2">1.</span> <a href="#org3ead0c7">Brief description</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This algorithm solves the CCSD amplitude equations using the Coulomb integrals
@@ -349,8 +349,8 @@ and Hartree&ndash;Fock eigenenergies.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf520479" class="outline-2">
-<h2 id="orgf520479"><span class="section-number-2">2.</span> <a href="#orgf520479">Algorithm call</a></h2>
+<div id="outline-container-org3a4f5a3" class="outline-2">
+<h2 id="org3a4f5a3"><span class="section-number-2">2.</span> <a href="#org3a4f5a3">Algorithm call</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 A typical input file snippet to call the <code>CoupledCluster</code> algorithm is given below.
@@ -379,10 +379,10 @@ A typical input file snippet to call the <code>CoupledCluster</code> algorithm i
 </div>
 </div>
 </div>
-<div id="outline-container-orgf212f82" class="outline-2">
-<h2 id="orgf212f82"><span class="section-number-2">3.</span> <a href="#orgf212f82">Algorithm input</a></h2>
+<div id="outline-container-org86c334f" class="outline-2">
+<h2 id="org86c334f"><span class="section-number-2">3.</span> <a href="#org86c334f">Algorithm input</a></h2>
 <div class="outline-text-2" id="text-3">
-<table id="org38db1c4" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orgd3aa2c0" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> Input keywords</caption>
 
 <colgroup>
@@ -552,8 +552,8 @@ iterations to improve the guess for the next iteration.
 <code>mixer: type</code> can currently be set to <code>*DiisMixer</code> or <code>*LinearMixer</code>.
 </p>
 </div>
-<div id="outline-container-org13114e4" class="outline-4">
-<h4 id="org13114e4"><span class="section-number-4">3.8.1.</span> <a href="#org13114e4">DiisMixer</a></h4>
+<div id="outline-container-org3970944" class="outline-4">
+<h4 id="org3970944"><span class="section-number-4">3.8.1.</span> <a href="#org3970944">DiisMixer</a></h4>
 <div class="outline-text-4" id="text-3-8-1">
 <p>
 For <code>mixer: type: DissMixer</code>, it is possible to specify <code>mixer: maxResidua</code>, which controls the number of residual
@@ -573,8 +573,8 @@ More residual vectors result in a larger memory footprint.
 </div>
 </div>
 </div>
-<div id="outline-container-org757be51" class="outline-4">
-<h4 id="org757be51"><span class="section-number-4">3.8.2.</span> <a href="#org757be51">LinearMixer</a></h4>
+<div id="outline-container-org77ad5c8" class="outline-4">
+<h4 id="org77ad5c8"><span class="section-number-4">3.8.2.</span> <a href="#org77ad5c8">LinearMixer</a></h4>
 <div class="outline-text-4" id="text-3-8-2">
 <p>
 For <code>mixer: type: LinearMixer</code> it is possible to specify <code>mixer: ratio</code>, which controls the mixing ratio used
@@ -588,7 +588,7 @@ We recommend to set <code>mixer: ratio: 1.0</code>. Smaller ratios result in a s
 <dt>Example</dt><dd></dd>
 </dl>
 <div class="org-src-container">
-<pre class="src src-yaml" id="orgf5b959a"><code><span style="color: #8b4513;">mixer</span>:
+<pre class="src src-yaml" id="org8b0d762"><code><span style="color: #8b4513;">mixer</span>:
   <span style="color: #8b4513;">type</span>: LinearMixer
   <span style="color: #8b4513;">ratio</span>: 1.0
 </code></pre>
@@ -597,10 +597,10 @@ We recommend to set <code>mixer: ratio: 1.0</code>. Smaller ratios result in a s
 </div>
 </div>
 </div>
-<div id="outline-container-orgdc8c852" class="outline-2">
-<h2 id="orgdc8c852"><span class="section-number-2">4.</span> <a href="#orgdc8c852">Algorithm output</a></h2>
+<div id="outline-container-org462e66e" class="outline-2">
+<h2 id="org462e66e"><span class="section-number-2">4.</span> <a href="#org462e66e">Algorithm output</a></h2>
 <div class="outline-text-2" id="text-4">
-<table id="org0e8623d" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="org0afe6a6" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 2:</span> Output keywords for CoupledCluster</caption>
 
 <colgroup>
@@ -629,8 +629,8 @@ that estimate the finite simulation cell size error (<b>FiniteSizeCorrection</b>
 and the basis set incompleteness errors (<b>BasisSetCorrection</b>).
 </p>
 </div>
-<div id="outline-container-org6423605" class="outline-3">
-<h3 id="org6423605"><span class="section-number-3">4.1.</span> <a href="#org6423605">Sample <code>stdout</code></a></h3>
+<div id="outline-container-orga44d318" class="outline-3">
+<h3 id="orga44d318"><span class="section-number-3">4.1.</span> <a href="#orga44d318">Sample <code>stdout</code></a></h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Below an example standard output stream is shown for a successful <b>CoupledCluster</b> algorithm run.
@@ -666,8 +666,8 @@ realtime 9.189542891 s
 </div>
 </div>
 </div>
-<div id="outline-container-org9090619" class="outline-2">
-<h2 id="org9090619"><span class="section-number-2">5.</span> <a href="#org9090619">Sample <code>yaml</code> output</a></h2>
+<div id="outline-container-org93d13e2" class="outline-2">
+<h2 id="org93d13e2"><span class="section-number-2">5.</span> <a href="#org93d13e2">Sample <code>yaml</code> output</a></h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Below an example <code>yaml</code> output stream is shown for a successful <b>CoupledCluster</b> algorithm run.
@@ -689,8 +689,8 @@ Below an example <code>yaml</code> output stream is shown for a successful <b>Co
 </div>
 </div>
 </div>
-<div id="outline-container-orgb34dff3" class="outline-2">
-<h2 id="orgb34dff3"><span class="section-number-2">6.</span> <a href="#orgb34dff3">Computational complexity</a></h2>
+<div id="outline-container-org6c3ab34" class="outline-2">
+<h2 id="org6c3ab34"><span class="section-number-2">6.</span> <a href="#org6c3ab34">Computational complexity</a></h2>
 <div class="outline-text-2" id="text-6">
 <p>
 This section explains computational or memory footprints
@@ -728,8 +728,8 @@ scales as \(\mathcal O(N_\mathrm{o}^2 N_\mathrm{v}^2)\)</dd>
 </dl>
 </div>
 </div>
-<div id="outline-container-orgfbf642f" class="outline-2">
-<h2 id="orgfbf642f"><span class="section-number-2">7.</span> <a href="#orgfbf642f">Theory</a></h2>
+<div id="outline-container-org480b00c" class="outline-2">
+<h2 id="org480b00c"><span class="section-number-2">7.</span> <a href="#org480b00c">Theory</a></h2>
 <div class="outline-text-2" id="text-7">
 <p>
 Coupled-cluster employs the exponential Ansatz for the correlated wave function
@@ -763,8 +763,8 @@ algorithm by solving the amplitude equation of the employed
 coupled-cluster method, described below:
 </p>
 </div>
-<div id="outline-container-org89363ec" class="outline-3">
-<h3 id="org89363ec"><span class="section-number-3">7.1.</span> <a href="#org89363ec">Coupled-Cluster Singles Doubles (<code>Ccsd</code>)</a></h3>
+<div id="outline-container-org58056ab" class="outline-3">
+<h3 id="org58056ab"><span class="section-number-3">7.1.</span> <a href="#org58056ab">Coupled-Cluster Singles Doubles (<code>Ccsd</code>)</a></h3>
 <div class="outline-text-3" id="text-7-1">
 <p>
 The cluster-operator is truncated containing only single and double
@@ -787,8 +787,8 @@ a text-book introduction of the original works of
 </p>
 </div>
 </div>
-<div id="outline-container-orge693085" class="outline-3">
-<h3 id="orge693085"><span class="section-number-3">7.2.</span> <a href="#orge693085">Direct-Ring Couple-Cluster Doubles (<code>Drccd</code>)</a></h3>
+<div id="outline-container-org247473f" class="outline-3">
+<h3 id="org247473f"><span class="section-number-3">7.2.</span> <a href="#org247473f">Direct-Ring Couple-Cluster Doubles (<code>Drccd</code>)</a></h3>
 <div class="outline-text-3" id="text-7-2">
 <p>
 This method uses only the double
@@ -829,8 +829,8 @@ We recommend the following review article and references therein to get started 
 </div>
 </div>
 </div>
-<div id="outline-container-orgc17790a" class="outline-2">
-<h2 id="orgc17790a"><span class="section-number-2">8.</span> <a href="#orgc17790a">Literature</a></h2>
+<div id="outline-container-org2a995a1" class="outline-2">
+<h2 id="org2a995a1"><span class="section-number-2">8.</span> <a href="#org2a995a1">Literature</a></h2>
 <div class="outline-text-2" id="text-8">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Bartlett, R.J., and Monika Musiał. 2007. “Coupled-cluster theory in quantum chemistry.” <i>Rev. Mod. Phys.</i> 79 (1): 291–352. doi:<a href="https://doi.org/10.1103/RevModPhys.79.291">10.1103/RevModPhys.79.291</a>.</div>
@@ -849,7 +849,7 @@ We recommend the following review article and references therein to get started 
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-27 Sun 10:11</p>
+<p class="date">Created: 2026-12-27 Sun 10:20</p>
 </div>
 </body>
 </html>

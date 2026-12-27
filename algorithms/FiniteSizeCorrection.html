@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-27 Sun 10:11 -->
+<!-- 2026-12-27 Sun 10:20 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>FiniteSizeCorrection</title>
@@ -304,27 +304,27 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga156a4b">1. Brief description</a></li>
-<li><a href="#org2d0e4a4">2. Algorithm call</a></li>
-<li><a href="#org9fe1b32">3. Algorithm input</a>
+<li><a href="#org9f34271">1. Brief description</a></li>
+<li><a href="#org0f48993">2. Algorithm call</a></li>
+<li><a href="#orgfce2775">3. Algorithm input</a>
 <ul>
 <li><a href="#interpolationgridsize">3.1. interpolationGridSize</a></li>
 </ul>
 </li>
-<li><a href="#org902ed60">4. Algorithm output</a>
+<li><a href="#orgce04394">4. Algorithm output</a>
 <ul>
-<li><a href="#orgcafbf19">4.1. Sample <code>stdout</code></a></li>
+<li><a href="#orge5d067f">4.1. Sample <code>stdout</code></a></li>
 </ul>
 </li>
-<li><a href="#org9c05d90">5. Sample <code>yaml</code> output</a></li>
-<li><a href="#org5a3a2a5">6. Computational complexity</a></li>
-<li><a href="#orgf92b7e7">7. Theory</a></li>
-<li><a href="#orgcdbcb46">8. Literature</a></li>
+<li><a href="#org51327ec">5. Sample <code>yaml</code> output</a></li>
+<li><a href="#org287287f">6. Computational complexity</a></li>
+<li><a href="#orga0e3873">7. Theory</a></li>
+<li><a href="#orgb09ae2c">8. Literature</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga156a4b" class="outline-2">
-<h2 id="orga156a4b"><span class="section-number-2">1.</span> <a href="#orga156a4b">Brief description</a></h2>
+<div id="outline-container-org9f34271" class="outline-2">
+<h2 id="org9f34271"><span class="section-number-2">1.</span> <a href="#org9f34271">Brief description</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This algorithm calculates the electronic transition structure factor
@@ -332,8 +332,8 @@ and performs a tricubic interpolaton to estimate a finite size correlation energ
 </p>
 </div>
 </div>
-<div id="outline-container-org2d0e4a4" class="outline-2">
-<h2 id="org2d0e4a4"><span class="section-number-2">2.</span> <a href="#org2d0e4a4">Algorithm call</a></h2>
+<div id="outline-container-org0f48993" class="outline-2">
+<h2 id="org0f48993"><span class="section-number-2">2.</span> <a href="#org0f48993">Algorithm call</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 A typical input file snippet to call the <code>FiniteSizeCorrection</code> algorithm is given below.
@@ -352,10 +352,10 @@ A typical input file snippet to call the <code>FiniteSizeCorrection</code> algor
 </div>
 </div>
 </div>
-<div id="outline-container-org9fe1b32" class="outline-2">
-<h2 id="org9fe1b32"><span class="section-number-2">3.</span> <a href="#org9fe1b32">Algorithm input</a></h2>
+<div id="outline-container-orgfce2775" class="outline-2">
+<h2 id="orgfce2775"><span class="section-number-2">3.</span> <a href="#orgfce2775">Algorithm input</a></h2>
 <div class="outline-text-2" id="text-3">
-<table id="org51ab7fc" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orgb918a4c" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> Input keywords for CoupledCluster</caption>
 
 <colgroup>
@@ -414,10 +414,10 @@ between neighbouring <a href="../objects/GridVectors.html#ID-GridVectors">Grid V
 </div>
 </div>
 </div>
-<div id="outline-container-org902ed60" class="outline-2">
-<h2 id="org902ed60"><span class="section-number-2">4.</span> <a href="#org902ed60">Algorithm output</a></h2>
+<div id="outline-container-orgce04394" class="outline-2">
+<h2 id="orgce04394"><span class="section-number-2">4.</span> <a href="#orgce04394">Algorithm output</a></h2>
 <div class="outline-text-2" id="text-4">
-<table id="org7bbfc28" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orgf2094fc" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 2:</span> Output keywords for CoupledCluster</caption>
 
 <colgroup>
@@ -445,8 +445,8 @@ an estimate of the finitie size error correction to the correlation energy. The 
 algorithm of the electronic transition structure factor.
 </p>
 </div>
-<div id="outline-container-orgcafbf19" class="outline-3">
-<h3 id="orgcafbf19"><span class="section-number-3">4.1.</span> <a href="#orgcafbf19">Sample <code>stdout</code></a></h3>
+<div id="outline-container-orge5d067f" class="outline-3">
+<h3 id="orge5d067f"><span class="section-number-3">4.1.</span> <a href="#orge5d067f">Sample <code>stdout</code></a></h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 Below an example standard output stream is shown for a successful <code>FiniteSizeCorrection</code> algorithm run.
@@ -461,8 +461,8 @@ realtime 0.373321931 s
 </div>
 </div>
 </div>
-<div id="outline-container-org9c05d90" class="outline-2">
-<h2 id="org9c05d90"><span class="section-number-2">5.</span> <a href="#org9c05d90">Sample <code>yaml</code> output</a></h2>
+<div id="outline-container-org51327ec" class="outline-2">
+<h2 id="org51327ec"><span class="section-number-2">5.</span> <a href="#org51327ec">Sample <code>yaml</code> output</a></h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Below an example <code>yaml</code> output stream is shown for a successful <code>FiniteSizeCorrection</code> algorithm run.
@@ -491,16 +491,16 @@ Below an example <code>yaml</code> output stream is shown for a successful <code
 </div>
 </div>
 </div>
-<div id="outline-container-org5a3a2a5" class="outline-2">
-<h2 id="org5a3a2a5"><span class="section-number-2">6.</span> <a href="#org5a3a2a5">Computational complexity</a></h2>
+<div id="outline-container-org287287f" class="outline-2">
+<h2 id="org287287f"><span class="section-number-2">6.</span> <a href="#org287287f">Computational complexity</a></h2>
 <div class="outline-text-2" id="text-6">
 <p>
 No considerable memory footprints or computational cost bottle necks are expected for this algorithm compared to preceding Coupled Cluster theory calculations.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf92b7e7" class="outline-2">
-<h2 id="orgf92b7e7"><span class="section-number-2">7.</span> <a href="#orgf92b7e7">Theory</a></h2>
+<div id="outline-container-orga0e3873" class="outline-2">
+<h2 id="orga0e3873"><span class="section-number-2">7.</span> <a href="#orga0e3873">Theory</a></h2>
 <div class="outline-text-2" id="text-7">
 <p>
 The methods employed in this algorithm are discussed in Refs. (<a href="#citeproc_bib_item_2">Liao and Grüneis 2016</a>) and (<a href="#citeproc_bib_item_1">Gruber et al. 2018</a>) .
@@ -520,8 +520,8 @@ However, we recommend to check convergence with respect to this parameter for ea
 </p>
 </div>
 </div>
-<div id="outline-container-orgcdbcb46" class="outline-2">
-<h2 id="orgcdbcb46"><span class="section-number-2">8.</span> <a href="#orgcdbcb46">Literature</a></h2>
+<div id="outline-container-orgb09ae2c" class="outline-2">
+<h2 id="orgb09ae2c"><span class="section-number-2">8.</span> <a href="#orgb09ae2c">Literature</a></h2>
 <div class="outline-text-2" id="text-8">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Gruber, Thomas, Ke Liao, Theodoros Tsatsoulis, Felix Hummel, and Andreas Grüneis. 2018. “Applying the Coupled-Cluster Ansatz to Solids and Surfaces in the Thermodynamic Limit.” <i>Physical Review X</i> 8 (2): 021043. <a href="https://doi.org/10.1103/PhysRevX.8.021043">https://doi.org/10.1103/PhysRevX.8.021043</a>.</div>
@@ -531,7 +531,7 @@ However, we recommend to check convergence with respect to this parameter for ea
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-27 Sun 10:11</p>
+<p class="date">Created: 2026-12-27 Sun 10:20</p>
 </div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-27 Sun 10:11 -->
+<!-- 2026-12-27 Sun 10:20 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SliceOperator</title>
@@ -304,26 +304,26 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgda7cea4">1. Brief description</a></li>
-<li><a href="#org3b1c6b2">2. Algorithm call</a></li>
-<li><a href="#org27db0b8">3. Algorithm input</a>
+<li><a href="#org90717bb">1. Brief description</a></li>
+<li><a href="#org6359231">2. Algorithm call</a></li>
+<li><a href="#orge15bafd">3. Algorithm input</a>
 <ul>
 <li><a href="#operator">3.1. operator</a></li>
 </ul>
 </li>
-<li><a href="#org8b7d853">4. Algorithm output</a>
+<li><a href="#org53d4535">4. Algorithm output</a>
 <ul>
 <li><a href="#slicedOperator">4.1. slicedOperator</a></li>
-<li><a href="#org5df7527">4.2. Sample <code>stdout</code></a></li>
-<li><a href="#orgd574e90">4.3. Sample <code>yaml</code> output</a></li>
+<li><a href="#org9ba083b">4.2. Sample <code>stdout</code></a></li>
+<li><a href="#org373d2e2">4.3. Sample <code>yaml</code> output</a></li>
 </ul>
 </li>
-<li><a href="#org6a407fe">5. Literature</a></li>
+<li><a href="#org2f4c1a2">5. Literature</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgda7cea4" class="outline-2">
-<h2 id="orgda7cea4"><span class="section-number-2">1.</span> <a href="#orgda7cea4">Brief description</a></h2>
+<div id="outline-container-org90717bb" class="outline-2">
+<h2 id="org90717bb"><span class="section-number-2">1.</span> <a href="#org90717bb">Brief description</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 This algorithm splits all edges of an input tensor of type orbital and size \(N_p\)
@@ -335,8 +335,8 @@ the Coulomb Vertex will be processed like
 </p>
 </div>
 </div>
-<div id="outline-container-org3b1c6b2" class="outline-2">
-<h2 id="org3b1c6b2"><span class="section-number-2">2.</span> <a href="#org3b1c6b2">Algorithm call</a></h2>
+<div id="outline-container-org6359231" class="outline-2">
+<h2 id="org6359231"><span class="section-number-2">2.</span> <a href="#org6359231">Algorithm call</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 A typical input file snippet to call the <a href="SliceOperator.html#ID-SliceOperator">SliceOperator</a>
@@ -354,10 +354,10 @@ algorithm is given below.
 </div>
 </div>
 </div>
-<div id="outline-container-org27db0b8" class="outline-2">
-<h2 id="org27db0b8"><span class="section-number-2">3.</span> <a href="#org27db0b8">Algorithm input</a></h2>
+<div id="outline-container-orge15bafd" class="outline-2">
+<h2 id="orge15bafd"><span class="section-number-2">3.</span> <a href="#orge15bafd">Algorithm input</a></h2>
 <div class="outline-text-2" id="text-3">
-<table id="org1ab9893" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="org2177702" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
 <colgroup>
@@ -393,10 +393,10 @@ This is a single tensor.
 </div>
 </div>
 </div>
-<div id="outline-container-org8b7d853" class="outline-2">
-<h2 id="org8b7d853"><span class="section-number-2">4.</span> <a href="#org8b7d853">Algorithm output</a></h2>
+<div id="outline-container-org53d4535" class="outline-2">
+<h2 id="org53d4535"><span class="section-number-2">4.</span> <a href="#org53d4535">Algorithm output</a></h2>
 <div class="outline-text-2" id="text-4">
-<table id="orge015382" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="org6cddc75" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
 <colgroup>
@@ -426,8 +426,8 @@ This is a set of tensors.
 </p>
 </div>
 </div>
-<div id="outline-container-org5df7527" class="outline-3">
-<h3 id="org5df7527"><span class="section-number-3">4.2.</span> <a href="#org5df7527">Sample <code>stdout</code></a></h3>
+<div id="outline-container-org9ba083b" class="outline-3">
+<h3 id="org9ba083b"><span class="section-number-3">4.2.</span> <a href="#org9ba083b">Sample <code>stdout</code></a></h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 The output of this algorithm reads
@@ -440,8 +440,8 @@ realtime 0.000798066 s
 </div>
 </div>
 </div>
-<div id="outline-container-orgd574e90" class="outline-3">
-<h3 id="orgd574e90"><span class="section-number-3">4.3.</span> <a href="#orgd574e90">Sample <code>yaml</code> output</a></h3>
+<div id="outline-container-org373d2e2" class="outline-3">
+<h3 id="org373d2e2"><span class="section-number-3">4.3.</span> <a href="#org373d2e2">Sample <code>yaml</code> output</a></h3>
 <div class="outline-text-3" id="text-4-3">
 <div class="org-src-container">
 <pre class="src src-yaml"><code><span style="color: #8b4513;">floatingPointOperations</span>: 0
@@ -458,8 +458,8 @@ realtime 0.000798066 s
 </div>
 </div>
 </div>
-<div id="outline-container-org6a407fe" class="outline-2">
-<h2 id="org6a407fe"><span class="section-number-2">5.</span> <a href="#org6a407fe">Literature</a></h2>
+<div id="outline-container-org2f4c1a2" class="outline-2">
+<h2 id="org2f4c1a2"><span class="section-number-2">5.</span> <a href="#org2f4c1a2">Literature</a></h2>
 <div class="outline-text-2" id="text-5">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
 </div>
@@ -467,7 +467,7 @@ realtime 0.000798066 s
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-27 Sun 10:11</p>
+<p class="date">Created: 2026-12-27 Sun 10:20</p>
 </div>
 </body>
 </html>
