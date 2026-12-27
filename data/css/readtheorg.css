@@ -293,6 +293,16 @@ code{
     white-space:nowrap;
 }
 
+/* newer Org versions wrap the content of code blocks in <code> */
+pre code{
+    background:none;
+    border:none;
+    color:inherit;
+    font-size:inherit;
+    padding:0;
+    white-space:inherit;
+}
+
 .codeblock-example{
     border:1px solid #e1e4e5;
     border-bottom:none;
