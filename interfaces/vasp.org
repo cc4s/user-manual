@@ -181,10 +181,12 @@ LAPPROX = .TRUE.
 This =VASP= calculation will produce the =WAVECAR.FNO= file containing all unoccupied natural orbitals.
 We choose to work with a small subset of these natural orbitals. We recommend to use 10 unoccupied natural orbitals per occupied orbital in combination with the
 [[id:BasisSetCorrection][BasisSetCorrection]] algorithm of =Cc4s=. The corresponding number of orbitals can be obtained
-using the following command.
+using the following commands.
 
 #+begin_src sh
-nbands=`awk <OUTCAR "/NELEC/ { print $3/2 * 11 }"`
+nocc=`awk '/NELEC/ {print $3/2}' OUTCAR`   # number of occupied orbitals
+nbands=$((11*nocc))
+nbandslow=$((nocc+1))                      # first unoccupied orbital
 #+end_src
 
 All =Cc4s= algorithms are currently based on canonical formulations.
@@ -203,11 +205,13 @@ ALGO       = sub
 LHFCALC    = .TRUE.
 AEXX       = 1.0
 NBANDS     = $nbands
+NBANDSLOW  = $nbandslow
 NBANDSHIGH = $nbands
 NELM       = 1
 #+end_src
 
 The =NBANDSHIGH= tag makes sure that exactly the number of orbitals specified by =NBANDS= will be used regardless of the number of MPI ranks.
+The =NBANDSLOW= tag is set to the first unoccupied orbital, such that the occupied orbitals remain unchanged.
 Save the =WAVECAR= file containing the re-canonicalized unoccupied natural orbitals, e.g. =mv WAVECAR WAVECAR.CNO=.
 
 * *Step 3*: Computing =Cc4s= input files
