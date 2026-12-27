@@ -199,6 +199,7 @@ AEXX=1.0
 ISYM=-1
 ALGO = sub ; NELM = 1
 NBANDS = $nbno
+NBANDSLOW = $((nocc+1))
 NBANDSHIGH = $nbno
 !
 rm WAVEDER

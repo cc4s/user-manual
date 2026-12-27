@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2025-08-21 Thu 12:24 -->
+<!-- 2026-12-27 Sun 10:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>CoulombVertex</title>
@@ -56,6 +56,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -70,7 +71,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -303,14 +304,14 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga10d67f">1. Brief description</a></li>
-<li><a href="#org94c625d">2. Specification</a></li>
-<li><a href="#org7ad1915">3. Literature</a></li>
+<li><a href="#orgc499c0b">1. Brief description</a></li>
+<li><a href="#org177f3d8">2. Specification</a></li>
+<li><a href="#org399ee57">3. Literature</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orga10d67f" class="outline-2">
-<h2 id="orga10d67f"><span class="section-number-2">1.</span> <a href="#orga10d67f">Brief description</a></h2>
+<div id="outline-container-orgc499c0b" class="outline-2">
+<h2 id="orgc499c0b"><span class="section-number-2">1.</span> <a href="#orgc499c0b">Brief description</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The <code>CoulombVertex</code> \(\Gamma^q_{rF}\)
@@ -337,17 +338,17 @@ and can be read into <code>Cc4s</code> using the <a href="../algorithms/Read.htm
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: Read
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: Read
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">fileName</span>: <span style="color: #50a14f;">"CoulombVertex.yaml"</span>
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">tensor</span>: CoulombVertex
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org94c625d" class="outline-2">
-<h2 id="org94c625d"><span class="section-number-2">2.</span> <a href="#org94c625d">Specification</a></h2>
+<div id="outline-container-org177f3d8" class="outline-2">
+<h2 id="org177f3d8"><span class="section-number-2">2.</span> <a href="#org177f3d8">Specification</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 For periodic systems the <code>CoulombVertex</code> \(\Gamma^q_{rF}\) is computed from
@@ -404,7 +405,7 @@ An example <code>CoulombVertex.yaml</code> file is given below
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml"><span style="color: #8b4513;">version</span>: 100
+<pre class="src src-yaml"><code><span style="color: #8b4513;">version</span>: 100
 <span style="color: #8b4513;">type</span>: Tensor
 <span style="color: #8b4513;">scalarType</span>: Complex64
 <span style="color: #8b4513;">dimensions</span>:
@@ -419,12 +420,12 @@ An example <code>CoulombVertex.yaml</code> file is given below
 <span style="color: #8b4513;">unit</span>: 0.1917011272153577       <span style="color: #a0a1a7; font-weight: bold;"># </span><span style="color: #a0a1a7;">= sqrt(Eh/eV)
 </span><span style="color: #8b4513;">metaData</span>:
   <span style="color: #8b4513;">halfGrid</span>: 1
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org7ad1915" class="outline-2">
-<h2 id="org7ad1915"><span class="section-number-2">3.</span> <a href="#org7ad1915">Literature</a></h2>
+<div id="outline-container-org399ee57" class="outline-2">
+<h2 id="org399ee57"><span class="section-number-2">3.</span> <a href="#org399ee57">Literature</a></h2>
 <div class="outline-text-2" id="text-3">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Hummel, Felix, Theodoros Tsatsoulis, and Andreas Grüneis. 2017. “Low Rank Factorization of the Coulomb Integrals for Periodic Coupled Cluster Theory.” <i>The Journal of Chemical Physics</i> 146 (12): 124105. <a href="http://doi.org/10.1063/1.4977994">http://doi.org/10.1063/1.4977994</a>.</div>
@@ -433,7 +434,7 @@ An example <code>CoulombVertex.yaml</code> file is given below
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2025-08-21 Thu 12:24</p>
+<p class="date">Created: 2026-12-27 Sun 10:11</p>
 </div>
 </body>
 </html>

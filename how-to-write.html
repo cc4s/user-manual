@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2025-08-21 Thu 12:24 -->
+<!-- 2026-12-27 Sun 10:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How To Write</title>
@@ -56,6 +56,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -70,7 +71,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -303,40 +304,40 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org29ca2ed">1. Engine</a>
+<li><a href="#org4d7fe80">1. Engine</a>
 <ul>
-<li><a href="#orgf5bc376">1.1. Introduction</a>
+<li><a href="#orga04163f">1.1. Introduction</a>
 <ul>
-<li><a href="#orge842a72">1.1.1. Installing a minimal emacs version locally</a></li>
+<li><a href="#org02d0b81">1.1.1. Installing a minimal emacs version locally</a></li>
 </ul>
 </li>
-<li><a href="#org7d88661">1.2. Math</a></li>
-<li><a href="#orgbb14244">1.3. Links</a></li>
-<li><a href="#org4bd45fa">1.4. Bibliography</a>
+<li><a href="#orgffd3be1">1.2. Math</a></li>
+<li><a href="#org3455aed">1.3. Links</a></li>
+<li><a href="#org37623a5">1.4. Bibliography</a>
 <ul>
-<li><a href="#org6a6ef19">1.4.1. Literature</a></li>
-<li><a href="#orgd7affe3">1.4.2. More information</a></li>
+<li><a href="#orgf6a934d">1.4.1. Literature</a></li>
+<li><a href="#orgc0a1647">1.4.2. More information</a></li>
 </ul>
 </li>
-<li><a href="#org868d942">1.5. Src blocks</a></li>
+<li><a href="#org8bf9bda">1.5. Src blocks</a></li>
 </ul>
 </li>
-<li><a href="#orgfa60822">2. Test locally</a></li>
-<li><a href="#orga3dd96d">3. Conventions</a>
+<li><a href="#orga932262">2. Test locally</a></li>
+<li><a href="#orgffb8418">3. Conventions</a>
 <ul>
-<li><a href="#org5e32f34">3.1. How to document an Object</a></li>
-<li><a href="#org8d4fa72">3.2. How to document an Algorithm</a></li>
+<li><a href="#org5e1bfb2">3.1. How to document an Object</a></li>
+<li><a href="#org1d60cc3">3.2. How to document an Algorithm</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org29ca2ed" class="outline-2">
-<h2 id="org29ca2ed"><span class="section-number-2">1.</span> <a href="#org29ca2ed">Engine</a></h2>
+<div id="outline-container-org4d7fe80" class="outline-2">
+<h2 id="org4d7fe80"><span class="section-number-2">1.</span> <a href="#org4d7fe80">Engine</a></h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-orgf5bc376" class="outline-3">
-<h3 id="orgf5bc376"><span class="section-number-3">1.1.</span> <a href="#orgf5bc376">Introduction</a></h3>
+<div id="outline-container-orga04163f" class="outline-3">
+<h3 id="orga04163f"><span class="section-number-3">1.1.</span> <a href="#orga04163f">Introduction</a></h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 This manual is written using the <a href="https://orgmode.org"><code>org-mode</code> markup language</a>.
@@ -362,8 +363,8 @@ You probably can install it from <a href="https://snapcraft.io/emacs">the snapst
 a supported distribution.
 </p>
 </div>
-<div id="outline-container-orge842a72" class="outline-4">
-<h4 id="orge842a72"><span class="section-number-4">1.1.1.</span> <a href="#orge842a72">Installing a minimal emacs version locally</a></h4>
+<div id="outline-container-org02d0b81" class="outline-4">
+<h4 id="org02d0b81"><span class="section-number-4">1.1.1.</span> <a href="#org02d0b81">Installing a minimal emacs version locally</a></h4>
 <div class="outline-text-4" id="text-1-1-1">
 <p>
 In case you are having some problems installing emacs
@@ -372,7 +373,7 @@ consider adapting this script
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh"><span style="color: #e44649;">set</span> -eu
+<pre class="src src-sh"><code><span style="color: #e44649;">set</span> -eu
 
 <span style="color: #8b4513;">url</span>=<span style="color: #50a14f;">"https://github.com/emacs-mirror/emacs/archive/refs/tags/emacs-28.0.90.tar.gz"</span>
 
@@ -395,7 +396,7 @@ sudo apt-get install <span style="color: #50a14f;">\</span>
     --with-gnutls=ifavailable
 
 make -j
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -408,14 +409,14 @@ You can use this emacs binary by writing a <code>config.mk</code> file with the 
 </p>
 
 <div class="org-src-container">
-<pre class="src src-make">EMACS_BIN = ./emacs/src/emacs
-</pre>
+<pre class="src src-make"><code>EMACS_BIN = ./emacs/src/emacs
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org7d88661" class="outline-3">
-<h3 id="org7d88661"><span class="section-number-3">1.2.</span> <a href="#org7d88661">Math</a></h3>
+<div id="outline-container-orgffd3be1" class="outline-3">
+<h3 id="orgffd3be1"><span class="section-number-3">1.2.</span> <a href="#orgffd3be1">Math</a></h3>
 <div class="outline-text-3" id="text-1-2">
 <p>
 Just use latex as if you were in latex
@@ -432,8 +433,8 @@ and references work too \ref{eqseq}.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbb14244" class="outline-3">
-<h3 id="orgbb14244"><span class="section-number-3">1.3.</span> <a href="#orgbb14244">Links</a></h3>
+<div id="outline-container-org3455aed" class="outline-3">
+<h3 id="org3455aed"><span class="section-number-3">1.3.</span> <a href="#org3455aed">Links</a></h3>
 <div class="outline-text-3" id="text-1-3">
 <p>
 org-mode has several types of links.
@@ -443,18 +444,18 @@ org-mode has several types of links.
 The equivalent to tex's
 </p>
 <div class="org-src-container">
-<pre class="src src-tex"><span style="color: #a626a4;">\section</span>{<span style="color: #0184bc;">My section</span>}
+<pre class="src src-tex"><code><span style="color: #a626a4;">\section</span>{<span style="color: #0184bc;">My section</span>}
 <span style="color: #a626a4;">\label</span>{<span style="font-weight: bold; text-decoration: underline;">sec-my-section</span>}
 
 My section~<span style="color: #a626a4;">\ref</span>{<span style="font-weight: bold; text-decoration: underline;">sec-my-section</span>}
-</pre>
+</code></pre>
 </div>
 
 <p>
 is
 </p>
 
-<pre class="example" id="orga66c773">
+<pre class="example" id="org179b752">
 * My section
 :PROPERTIES:
 :CUSTOM_ID: sec-my-section
@@ -475,7 +476,7 @@ Checkout some other example in the
 Some important examples for us are
 </p>
 
-<pre class="example" id="org3123190">
+<pre class="example" id="orgb6c3aa0">
 [[file:algorithms/CoupledCluster/CoupledCluster.org::#maxiterations][maxIterations keyword]]
 </pre>
 
@@ -485,18 +486,18 @@ and gets rendered as <a href="algorithms/CoupledCluster/CoupledCluster.html#maxi
 </p>
 </div>
 </div>
-<div id="outline-container-org4bd45fa" class="outline-3">
-<h3 id="org4bd45fa"><span class="section-number-3">1.4.</span> <a href="#org4bd45fa">Bibliography</a></h3>
+<div id="outline-container-org37623a5" class="outline-3">
+<h3 id="org37623a5"><span class="section-number-3">1.4.</span> <a href="#org37623a5">Bibliography</a></h3>
 <div class="outline-text-3" id="text-1-4">
 <p>
 In order to use a bibtex file in a page,
 you have to add it with the
 </p>
 <div class="org-src-container">
-<pre class="src src-org"><span style="text-decoration: underline;"><a href="bibliography:group.bib">bibliography:group.bib</a></span>
+<pre class="src src-org"><code><span style="text-decoration: underline;"><a href="bibliography:group.bib">bibliography:group.bib</a></span>
 <span style="color: #a0a1a7;"># or</span>
 <span style="text-decoration: underline;"><a href="bibliography:./path-to-your-bib-file.bib,other-file.bib">bibliography:</a></span><span style="font-weight: bold;"><a href="bibliography:./path-to-your-bib-file.bib,other-file.bib">./path-to-your-bib-file.bib</a></span><span style="text-decoration: underline;"><a href="bibliography:./path-to-your-bib-file.bib,other-file.bib">,</a></span><span style="font-weight: bold;"><a href="bibliography:./path-to-your-bib-file.bib,other-file.bib">other-file.bib</a></span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -509,8 +510,8 @@ and add citations like <code>cite:&amp;yourcite</code>, for instance
 Here an example of the rendered bibliography of the citations made up here.
 </p>
 </div>
-<div id="outline-container-org6a6ef19" class="outline-4">
-<h4 id="org6a6ef19"><span class="section-number-4">1.4.1.</span> <a href="#org6a6ef19">Literature</a></h4>
+<div id="outline-container-orgf6a934d" class="outline-4">
+<h4 id="orgf6a934d"><span class="section-number-4">1.4.1.</span> <a href="#orgf6a934d">Literature</a></h4>
 <div class="outline-text-4" id="text-1-4-1">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Al-Hamdani, Yasmine S, Mariana Rossi, Dario Alfe, Theodoros Tsatsoulis, Benjamin Ramberger, J Gerit Brandenburg, Andrea Zen, et al. 2017. “Properties of the Water to Boron Nitride Interaction: From Zero to Two Dimensions with Benchmark Accuracy.” <i>The Journal of Chemical Physics</i> 147 (4): 044710. <a href="http://doi.org/10.1063/1.4985878">http://doi.org/10.1063/1.4985878</a>.</div>
@@ -518,8 +519,8 @@ Here an example of the rendered bibliography of the citations made up here.
 </div>
 </div>
 </div>
-<div id="outline-container-orgd7affe3" class="outline-4">
-<h4 id="orgd7affe3"><span class="section-number-4">1.4.2.</span> <a href="#orgd7affe3">More information</a></h4>
+<div id="outline-container-orgc0a1647" class="outline-4">
+<h4 id="orgc0a1647"><span class="section-number-4">1.4.2.</span> <a href="#orgc0a1647">More information</a></h4>
 <div class="outline-text-4" id="text-1-4-2">
 <p>
 You can find more information in videos like <a href="https://www.youtube.com/watch?v=3u6eTSzHT6s">this</a> by the
@@ -528,28 +529,28 @@ You can find more information in videos like <a href="https://www.youtube.com/wa
 </div>
 </div>
 </div>
-<div id="outline-container-org868d942" class="outline-3">
-<h3 id="org868d942"><span class="section-number-3">1.5.</span> <a href="#org868d942">Src blocks</a></h3>
+<div id="outline-container-org8bf9bda" class="outline-3">
+<h3 id="org8bf9bda"><span class="section-number-3">1.5.</span> <a href="#org8bf9bda">Src blocks</a></h3>
 <div class="outline-text-3" id="text-1-5">
 <p>
 If you want to write some code blocks, the equivalent of markdown's
 </p>
 <div class="org-src-container">
-<pre class="src src-markdown">```python
+<pre class="src src-markdown"><code>```python
 def fun():
   pass
 ```
-</pre>
+</code></pre>
 </div>
 <p>
 in org is
 </p>
 <div class="org-src-container">
-<pre class="src src-org"><span style="color: #a0a1a7;">#+begin_src python
+<pre class="src src-org"><code><span style="color: #a0a1a7;">#+begin_src python
 </span><span style="color: #a626a4;">def</span> <span style="color: #0184bc;">fun</span>():
     <span style="color: #a626a4;">pass</span>
 <span style="color: #a0a1a7;">#+end_src</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -557,22 +558,22 @@ and it renders like:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span style="color: #a626a4;">def</span> <span style="color: #0184bc;">fun</span>():
+<pre class="src src-python"><code><span style="color: #a626a4;">def</span> <span style="color: #0184bc;">fun</span>():
     <span style="color: #a626a4;">pass</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-orgfa60822" class="outline-2">
-<h2 id="orgfa60822"><span class="section-number-2">2.</span> <a href="#orgfa60822">Test locally</a></h2>
+<div id="outline-container-orga932262" class="outline-2">
+<h2 id="orga932262"><span class="section-number-2">2.</span> <a href="#orga932262">Test locally</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 To build locally just make
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">make publish
-</pre>
+<pre class="src src-sh"><code>make publish
+</code></pre>
 </div>
 
 <p>
@@ -580,8 +581,8 @@ You can also serve the pages to simulate how they will be deployed
 using
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">make serve
-</pre>
+<pre class="src src-sh"><code>make serve
+</code></pre>
 </div>
 <p>
 and open the url in your browser <a href="http://127.0.0.1:8888">http://127.0.0.1:8888</a>.
@@ -591,20 +592,20 @@ and open the url in your browser <a href="http://127.0.0.1:8888">http://127.0.0.
 You can also combine both by doing
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">make publish serve
-</pre>
+<pre class="src src-sh"><code>make publish serve
+</code></pre>
 </div>
 <p>
 periodically and refreshing your browser.
 </p>
 </div>
 </div>
-<div id="outline-container-orga3dd96d" class="outline-2">
-<h2 id="orga3dd96d"><span class="section-number-2">3.</span> <a href="#orga3dd96d">Conventions</a></h2>
+<div id="outline-container-orgffb8418" class="outline-2">
+<h2 id="orgffb8418"><span class="section-number-2">3.</span> <a href="#orgffb8418">Conventions</a></h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org5e32f34" class="outline-3">
-<h3 id="org5e32f34"><span class="section-number-3">3.1.</span> <a href="#org5e32f34">How to document an Object</a></h3>
+<div id="outline-container-org5e1bfb2" class="outline-3">
+<h3 id="org5e1bfb2"><span class="section-number-3">3.1.</span> <a href="#org5e1bfb2">How to document an Object</a></h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 In order to document an object, the following sections have to appear:
@@ -623,8 +624,8 @@ to list the references.</dd>
 </dl>
 </div>
 </div>
-<div id="outline-container-org8d4fa72" class="outline-3">
-<h3 id="org8d4fa72"><span class="section-number-3">3.2.</span> <a href="#org8d4fa72">How to document an Algorithm</a></h3>
+<div id="outline-container-org1d60cc3" class="outline-3">
+<h3 id="org1d60cc3"><span class="section-number-3">3.2.</span> <a href="#org1d60cc3">How to document an Algorithm</a></h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 The following sections have to be provided:
@@ -638,14 +639,14 @@ An example of an algorithm call in <code>yaml</code> format.
 Optional parameters should have the following format in the sample
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">  <span style="color: #a0a1a7; font-weight: bold;"># </span><span style="color: #a0a1a7;">keyName: valueName    # optional</span>
-</pre>
+<pre class="src src-yaml"><code>  <span style="color: #a0a1a7; font-weight: bold;"># </span><span style="color: #a0a1a7;">keyName: valueName    # optional</span>
+</code></pre>
 </div>
 <p>
 For instance for <a href="algorithms/PerturbativeTriples.html#ID-PerturbativeTriples">PerturbativeTriples</a>
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">  - <span style="color: #8b4513;">name</span>: PerturbativeTriples
+<pre class="src src-yaml"><code>  - <span style="color: #8b4513;">name</span>: PerturbativeTriples
     <span style="color: #8b4513;">in</span>:
       <span style="color: #8b4513;">coulombIntegrals</span>: CoulombIntegrals
       <span style="color: #8b4513;">amplitudes</span>: Amplitudes
@@ -653,7 +654,7 @@ For instance for <a href="algorithms/PerturbativeTriples.html#ID-PerturbativeTri
       <span style="color: #a0a1a7; font-weight: bold;"># </span><span style="color: #a0a1a7;">mp2PairEnergies: Mp2PairEnergies            # optional
 </span>    <span style="color: #8b4513;">out</span>:
       {}
-</pre>
+</code></pre>
 </div></dd>
 <dt>Algorithm input</dt><dd><p>
 Explanation of the inputs of the Algorithm.
@@ -714,7 +715,7 @@ to list the references.</dd>
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2025-08-21 Thu 12:24</p>
+<p class="date">Created: 2026-12-27 Sun 10:11</p>
 </div>
 </body>
 </html>

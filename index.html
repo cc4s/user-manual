@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2025-08-21 Thu 12:24 -->
+<!-- 2026-12-27 Sun 10:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Cc4s User Documentation</title>
@@ -56,6 +56,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -70,7 +71,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -271,45 +272,45 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb1447fa">1. What is Cc4s?</a></li>
-<li><a href="#org9c45f74">2. How to get started?</a></li>
-<li><a href="#orgbff1f43">3. How to run Cc4s calculations?</a></li>
-<li><a href="#org2ef4cc4">4. Interfaces to Cc4s</a></li>
-<li><a href="#org293f70d">5. Algorithms in Cc4s</a></li>
-<li><a href="#org2c8e214">6. Important objects</a></li>
-<li><a href="#org139f28f">7. Computational complexity</a></li>
-<li><a href="#org22e4026">8. Contributors, Acknowledgements and Citation</a></li>
-<li><a href="#org22bd46e">9. Documentation guide</a></li>
-<li><a href="#org16712e4">10. Contact</a></li>
+<li><a href="#org59e5809">1. What is Cc4s?</a></li>
+<li><a href="#orge93cf5d">2. How to get started?</a></li>
+<li><a href="#orgbcdedea">3. How to run Cc4s calculations?</a></li>
+<li><a href="#org3ade6e4">4. Interfaces to Cc4s</a></li>
+<li><a href="#orgef70288">5. Algorithms in Cc4s</a></li>
+<li><a href="#org2660d2f">6. Important objects</a></li>
+<li><a href="#org8e5a257">7. Computational complexity</a></li>
+<li><a href="#org21c0499">8. Contributors, Acknowledgements and Citation</a></li>
+<li><a href="#orga541c9e">9. Documentation guide</a></li>
+<li><a href="#org156b172">10. Contact</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb1447fa" class="outline-2">
-<h2 id="orgb1447fa"><span class="section-number-2">1.</span> <a href="#orgb1447fa">What is Cc4s?</a></h2>
+<div id="outline-container-org59e5809" class="outline-2">
+<h2 id="org59e5809"><span class="section-number-2">1.</span> <a href="#org59e5809">What is Cc4s?</a></h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li><a href="./what/what.html">About the code</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9c45f74" class="outline-2">
-<h2 id="org9c45f74"><span class="section-number-2">2.</span> <a href="#org9c45f74">How to get started?</a></h2>
+<div id="outline-container-orge93cf5d" class="outline-2">
+<h2 id="orge93cf5d"><span class="section-number-2">2.</span> <a href="#orge93cf5d">How to get started?</a></h2>
 <div class="outline-text-2" id="text-2">
 <ul class="org-ul">
 <li><a href="./gettingstarted/gettingstarted.html">Download, compile and run tests</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbff1f43" class="outline-2">
-<h2 id="orgbff1f43"><span class="section-number-2">3.</span> <a href="#orgbff1f43">How to run Cc4s calculations?</a></h2>
+<div id="outline-container-orgbcdedea" class="outline-2">
+<h2 id="orgbcdedea"><span class="section-number-2">3.</span> <a href="#orgbcdedea">How to run Cc4s calculations?</a></h2>
 <div class="outline-text-2" id="text-3">
 <ul class="org-ul">
 <li><a href="tutorials/Rbn_tutorial.html">Take a walk through a CCSD(T) calculation for a BN crystal</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org2ef4cc4" class="outline-2">
-<h2 id="org2ef4cc4"><span class="section-number-2">4.</span> <a href="#org2ef4cc4">Interfaces to Cc4s</a></h2>
+<div id="outline-container-org3ade6e4" class="outline-2">
+<h2 id="org3ade6e4"><span class="section-number-2">4.</span> <a href="#org3ade6e4">Interfaces to Cc4s</a></h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Interfaces are available for
@@ -321,8 +322,8 @@ Interfaces are available for
 </ul>
 </div>
 </div>
-<div id="outline-container-org293f70d" class="outline-2">
-<h2 id="org293f70d"><span class="section-number-2">5.</span> <a href="#org293f70d">Algorithms in Cc4s</a></h2>
+<div id="outline-container-orgef70288" class="outline-2">
+<h2 id="orgef70288"><span class="section-number-2">5.</span> <a href="#orgef70288">Algorithms in Cc4s</a></h2>
 <div class="outline-text-2" id="text-5">
 <p>
 The most important algorithms include
@@ -340,8 +341,8 @@ You can find a complete list of algorithms
 </p>
 </div>
 </div>
-<div id="outline-container-org2c8e214" class="outline-2">
-<h2 id="org2c8e214"><span class="section-number-2">6.</span> <a href="#org2c8e214">Important objects</a></h2>
+<div id="outline-container-org2660d2f" class="outline-2">
+<h2 id="org2660d2f"><span class="section-number-2">6.</span> <a href="#org2660d2f">Important objects</a></h2>
 <div class="outline-text-2" id="text-6">
 <p>
 The most important objects used by algorithms include
@@ -358,24 +359,24 @@ You can find a complete list of objects
 </p>
 </div>
 </div>
-<div id="outline-container-org139f28f" class="outline-2">
-<h2 id="org139f28f"><span class="section-number-2">7.</span> <a href="#org139f28f">Computational complexity</a></h2>
+<div id="outline-container-org8e5a257" class="outline-2">
+<h2 id="org8e5a257"><span class="section-number-2">7.</span> <a href="#org8e5a257">Computational complexity</a></h2>
 <div class="outline-text-2" id="text-7">
 <ul class="org-ul">
 <li><a href="./performance/performance.html">Performance and compute resources</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org22e4026" class="outline-2">
-<h2 id="org22e4026"><span class="section-number-2">8.</span> <a href="#org22e4026">Contributors, Acknowledgements and Citation</a></h2>
+<div id="outline-container-org21c0499" class="outline-2">
+<h2 id="org21c0499"><span class="section-number-2">8.</span> <a href="#org21c0499">Contributors, Acknowledgements and Citation</a></h2>
 <div class="outline-text-2" id="text-8">
 <ul class="org-ul">
 <li><a href="./acknowledgements/acknowledgements.html">Acknowledgements and how to cite?</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org22bd46e" class="outline-2">
-<h2 id="org22bd46e"><span class="section-number-2">9.</span> <a href="#org22bd46e">Documentation guide</a></h2>
+<div id="outline-container-orga541c9e" class="outline-2">
+<h2 id="orga541c9e"><span class="section-number-2">9.</span> <a href="#orga541c9e">Documentation guide</a></h2>
 <div class="outline-text-2" id="text-9">
 <p>
 If you are writing documentation for <code>Cc4s</code>, read the
@@ -383,8 +384,8 @@ If you are writing documentation for <code>Cc4s</code>, read the
 </p>
 </div>
 </div>
-<div id="outline-container-org16712e4" class="outline-2">
-<h2 id="org16712e4"><span class="section-number-2">10.</span> <a href="#org16712e4">Contact</a></h2>
+<div id="outline-container-org156b172" class="outline-2">
+<h2 id="org156b172"><span class="section-number-2">10.</span> <a href="#org156b172">Contact</a></h2>
 <div class="outline-text-2" id="text-10">
 <p>
 <a href="./contact/contact.html">Contacting the developers</a>.
@@ -393,7 +394,7 @@ If you are writing documentation for <code>Cc4s</code>, read the
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2025-08-21 Thu 12:24</p>
+<p class="date">Created: 2026-12-27 Sun 10:11</p>
 </div>
 </body>
 </html>

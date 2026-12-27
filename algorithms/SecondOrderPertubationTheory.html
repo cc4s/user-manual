@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2025-08-21 Thu 12:24 -->
+<!-- 2026-12-27 Sun 10:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>SecondOrderPerturbationTheory</title>
@@ -56,6 +56,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -70,7 +71,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -303,35 +304,35 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3b35bab">1. Example <code>Cc4s</code> input</a></li>
-<li><a href="#orga81b1cd">2. Input Description</a></li>
-<li><a href="#org345c502">3. Output</a></li>
-<li><a href="#org10c4b56">4. Computational Complexity and memory footprint</a></li>
-<li><a href="#org7992a2f">5. Theory</a></li>
-<li><a href="#org4e9cc72">6. Literature</a></li>
+<li><a href="#org2f5daee">1. Example <code>Cc4s</code> input</a></li>
+<li><a href="#org7e51931">2. Input Description</a></li>
+<li><a href="#org593b561">3. Output</a></li>
+<li><a href="#org763cb0c">4. Computational Complexity and memory footprint</a></li>
+<li><a href="#org9ff8ead">5. Theory</a></li>
+<li><a href="#orge2faeb8">6. Literature</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org3b35bab" class="outline-2">
-<h2 id="org3b35bab"><span class="section-number-2">1.</span> <a href="#org3b35bab">Example <code>Cc4s</code> input</a></h2>
+<div id="outline-container-org2f5daee" class="outline-2">
+<h2 id="org2f5daee"><span class="section-number-2">1.</span> <a href="#org2f5daee">Example <code>Cc4s</code> input</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 A typical input file snippet to call the <code>SecondOrderPerturbationTheory</code> algorithm is given below.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: SecondOrderPerturbationTheory
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: SecondOrderPerturbationTheory
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">coulombIntegrals</span>: CoulombIntegrals
     <span style="color: #8b4513;">slicedEigenEnergies</span>: EigenEnergies
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">energy</span>:
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orga81b1cd" class="outline-2">
-<h2 id="orga81b1cd"><span class="section-number-2">2.</span> <a href="#orga81b1cd">Input Description</a></h2>
+<div id="outline-container-org7e51931" class="outline-2">
+<h2 id="org7e51931"><span class="section-number-2">2.</span> <a href="#org7e51931">Input Description</a></h2>
 <div class="outline-text-2" id="text-2">
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> Input keywords for PerturbativeTriples</caption>
@@ -354,20 +355,20 @@ A typical input file snippet to call the <code>SecondOrderPerturbationTheory</co
 <tr>
 <td class="org-left"><code>coulombIntegrals</code></td>
 <td class="org-left"><a href="../objects/CoulombIntegrals.html#ID-CoulombIntegrals">Coulomb Integrals</a></td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 
 <tr>
 <td class="org-left"><code>slicedEigenEnergies</code></td>
 <td class="org-left"><a href="../objects/SlicedEigenEnergies.html#ID-SlicedEigenEnergies">Sliced one-electron energies</a></td>
-<td class="org-left">&#xa0;</td>
+<td class="org-left">&nbsp;</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<div id="outline-container-org345c502" class="outline-2">
-<h2 id="org345c502"><span class="section-number-2">3.</span> <a href="#org345c502">Output</a></h2>
+<div id="outline-container-org593b561" class="outline-2">
+<h2 id="org593b561"><span class="section-number-2">3.</span> <a href="#org593b561">Output</a></h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Below an example standard output stream is shown for a successful <code>SecondOrderPerturbationTheory</code> algorithm run
@@ -375,7 +376,7 @@ Below an example standard output stream is shown for a successful <code>SecondOr
 
 
 <div class="org-src-container">
-<pre class="src src-sh">step: 9, SecondOrderPerturbationTheory
+<pre class="src src-sh"><code>step: 9, SecondOrderPerturbationTheory
 Contracting second order energy...
 correlation energy: -24.3605
   singles:  0
@@ -383,28 +384,28 @@ correlation energy: -24.3605
   exchange: 10.9427
 realtime 0.170357500 s
 --
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org10c4b56" class="outline-2">
-<h2 id="org10c4b56"><span class="section-number-2">4.</span> <a href="#org10c4b56">Computational Complexity and memory footprint</a></h2>
+<div id="outline-container-org763cb0c" class="outline-2">
+<h2 id="org763cb0c"><span class="section-number-2">4.</span> <a href="#org763cb0c">Computational Complexity and memory footprint</a></h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Two objects of size \(\mathcal{O}{(N_\mathrm{o}^2 N_\mathrm{v}^2)}\) are stored in main memory. The computational complexity should be negligible as is of order \(\mathcal{O}{(N_o^2 N_v^2)}\).
 </p>
 </div>
 </div>
-<div id="outline-container-org7992a2f" class="outline-2">
-<h2 id="org7992a2f"><span class="section-number-2">5.</span> <a href="#org7992a2f">Theory</a></h2>
+<div id="outline-container-org9ff8ead" class="outline-2">
+<h2 id="org9ff8ead"><span class="section-number-2">5.</span> <a href="#org9ff8ead">Theory</a></h2>
 <div class="outline-text-2" id="text-5">
 <p>
-The implemented expression assumes Hartree&#x2013;Fock one-electron energies and can be found in Ref.(<a href="#citeproc_bib_item_1">Moller and Plesset 1934</a>).
+The implemented expression assumes Hartree&ndash;Fock one-electron energies and can be found in Ref.(<a href="#citeproc_bib_item_1">Moller and Plesset 1934</a>).
 </p>
 </div>
 </div>
-<div id="outline-container-org4e9cc72" class="outline-2">
-<h2 id="org4e9cc72"><span class="section-number-2">6.</span> <a href="#org4e9cc72">Literature</a></h2>
+<div id="outline-container-orge2faeb8" class="outline-2">
+<h2 id="orge2faeb8"><span class="section-number-2">6.</span> <a href="#orge2faeb8">Literature</a></h2>
 <div class="outline-text-2" id="text-6">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Moller, C, and MS Plesset. 1934. “Note on an Approximation Treatment for Many-Electron Systems.” <i>Phys. Rev.</i> 46 (7): 0618–22.</div>
@@ -413,7 +414,7 @@ The implemented expression assumes Hartree&#x2013;Fock one-electron energies and
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2025-08-21 Thu 12:24</p>
+<p class="date">Created: 2026-12-27 Sun 10:11</p>
 </div>
 </body>
 </html>

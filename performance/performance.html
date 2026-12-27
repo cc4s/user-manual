@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2025-08-21 Thu 12:24 -->
+<!-- 2026-12-27 Sun 10:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Performance and compute resources</title>
@@ -56,6 +56,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -70,7 +71,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -303,10 +304,10 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfd7d6fa">1. Generating the input file</a></li>
-<li><a href="#orgb4262c3">2. Dry and full calculation</a></li>
-<li><a href="#org1beba67">3. Exploited benchmarks</a></li>
-<li><a href="#org7b6f074">4. Literature</a></li>
+<li><a href="#org5bbe6b8">1. Generating the input file</a></li>
+<li><a href="#org62eda5a">2. Dry and full calculation</a></li>
+<li><a href="#org8318f3f">3. Exploited benchmarks</a></li>
+<li><a href="#org613dfaa">4. Literature</a></li>
 </ul>
 </div>
 </div>
@@ -318,8 +319,8 @@ accelerators.
 Note: although OpenMP threading is generally supported it is recommended to set
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span style="color: #e44649;">export</span> <span style="color: #8b4513;">OMP_NUM_THREADS</span>=1
-</pre>
+<pre class="src src-sh"><code><span style="color: #e44649;">export</span> <span style="color: #8b4513;">OMP_NUM_THREADS</span>=1
+</code></pre>
 </div>
 
 <p>
@@ -334,8 +335,8 @@ memory consumptions of the calculation. Thereafter, a full calculation can be
 performed to examine the performance on the target system. Note that the
 performance depends heavily on the hardware, network, compilers, and libraries.
 </p>
-<div id="outline-container-orgfd7d6fa" class="outline-2">
-<h2 id="orgfd7d6fa"><span class="section-number-2">1.</span> <a href="#orgfd7d6fa">Generating the input file</a></h2>
+<div id="outline-container-org5bbe6b8" class="outline-2">
+<h2 id="org5bbe6b8"><span class="section-number-2">1.</span> <a href="#org5bbe6b8">Generating the input file</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 The only input required are the dimensions of the desired calculation.  It is
@@ -346,7 +347,7 @@ bandgap vs.  high bandgap, etc.) have no impact.
 
 <p>
 The most important system parameter is the number of electrons used in the post
-Hartree&#x2013;Fock calculation (core electrons are typically not considered).  In
+Hartree&ndash;Fock calculation (core electrons are typically not considered).  In
 <code>vasp</code> the number of valence electrons of a given  atom is given in the POTCAR
 file (ZVAL); the other electrons are treated within the frozen-core approximation
 (<a href="https://www.vasp.at/wiki/index.php/POTCAR">https://www.vasp.at/wiki/index.php/POTCAR</a>). 
@@ -365,7 +366,7 @@ An exemplary snippet of the algorithm creating the required vertex reads
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: UegVertexGenerator
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: UegVertexGenerator
   <span style="color: #8b4513;">in</span>:
     <span style="font-weight: bold; text-decoration: underline;">No</span>: 123
     <span style="color: #8b4513;">Nv</span>: 1114
@@ -375,7 +376,7 @@ An exemplary snippet of the algorithm creating the required vertex reads
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">eigenEnergies</span>: EigenEnergies
     <span style="color: #8b4513;">coulombVertex</span>: CoulombVertex
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -393,8 +394,8 @@ A full input file for a CCSD calculation can be found at
 </p>
 </div>
 </div>
-<div id="outline-container-orgb4262c3" class="outline-2">
-<h2 id="orgb4262c3"><span class="section-number-2">2.</span> <a href="#orgb4262c3">Dry and full calculation</a></h2>
+<div id="outline-container-org62eda5a" class="outline-2">
+<h2 id="org62eda5a"><span class="section-number-2">2.</span> <a href="#org62eda5a">Dry and full calculation</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The generated input file can either be used in a dry calculation (running a
@@ -407,8 +408,8 @@ The dry calculation is called with the following command:
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">$<span style="color: #8b4513;">Cc4s</span> -i cc4s.in -d 1536
-</pre>
+<pre class="src src-sh"><code>$<span style="color: #8b4513;">Cc4s</span> -i cc4s.in -d 1536
+</code></pre>
 </div>
 
 <p>
@@ -416,7 +417,7 @@ In this example we obtain an output for 1536 mpi ranks. The output stream reads
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">                __ __
+<pre class="src src-sh"><code>                __ __
      __________/ // / _____
     / ___/ ___/ // /_/ ___/
    / /__/ /__/__  __(__  )
@@ -434,14 +435,14 @@ Memory estimate (per Rank/Total): 1.51836 / 2332.2 GB
 Operations estimate (per Rank/Total): 912374 / 1.40141e+09 GFLOPS
 Time estimate with assumed performance of 10 GFLOPS/core/s: 91237.4 s (25.3437 h)
 --
-</pre>
+</code></pre>
 </div>
 
 <p>
 The number of mpi ranks can be adjusted based on the memory/walltime
 constrains.  Note that the given memory and time estimates can differ in the
 real calculation and should only be used as an educated guess. The obtained
-performance depends heavily on the hardware (CPU, network, &#x2026;). The actual
+performance depends heavily on the hardware (CPU, network, &hellip;). The actual
 memory requirements can be higher than estimated. Using only 50-75% of the
 total available memory has shown to be a reasonable choice.
 </p>
@@ -450,13 +451,13 @@ total available memory has shown to be a reasonable choice.
 The full calculation is called by the following command:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">mpirun -np $<span style="color: #8b4513;">ranks</span> $<span style="color: #8b4513;">Cc4s</span> -i cc4s.in
-</pre>
+<pre class="src src-sh"><code>mpirun -np $<span style="color: #8b4513;">ranks</span> $<span style="color: #8b4513;">Cc4s</span> -i cc4s.in
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org1beba67" class="outline-2">
-<h2 id="org1beba67"><span class="section-number-2">3.</span> <a href="#org1beba67">Exploited benchmarks</a></h2>
+<div id="outline-container-org8318f3f" class="outline-2">
+<h2 id="org8318f3f"><span class="section-number-2">3.</span> <a href="#org8318f3f">Exploited benchmarks</a></h2>
 <div class="outline-text-2" id="text-3">
 <p>
 We have examined the performance of <code>Cc4s</code> on two different clusters both using
@@ -465,7 +466,7 @@ For the weak scaling benchmark the number of occupied orbitals was increased wit
 The number of virtuals per occupied was set to 12 in all calculations. The number of field variables per virtual
 was kept almost constant at a value of around 3.5.
 </p>
-<table id="org4c61c8c" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orge124f3c" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> Weak scaling of CCSD on Irene with Intel Skylake 8168 CPUs.</caption>
 
 <colgroup>
@@ -539,7 +540,7 @@ was kept almost constant at a value of around 3.5.
 </tbody>
 </table>
 
-<table id="org1094fb2" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="org39c057e" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 2:</span> Weak scaling of CCSD on raven with Intel CascadeLake 9242 CPUs.</caption>
 
 <colgroup>
@@ -629,7 +630,7 @@ was kept almost constant at a value of around 3.5.
 </tbody>
 </table>
 
-<table id="org45b7e3f" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orgd651a02" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 3:</span> Strong scaling on of CCSD raven \(N_o=123\), \(N_v=1114\), \(N_F=2000\)</caption>
 
 <colgroup>
@@ -716,8 +717,8 @@ was kept almost constant at a value of around 3.5.
 </table>
 </div>
 </div>
-<div id="outline-container-org7b6f074" class="outline-2">
-<h2 id="org7b6f074"><span class="section-number-2">4.</span> <a href="#org7b6f074">Literature</a></h2>
+<div id="outline-container-org613dfaa" class="outline-2">
+<h2 id="org613dfaa"><span class="section-number-2">4.</span> <a href="#org613dfaa">Literature</a></h2>
 <div class="outline-text-2" id="text-4">
 <style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style><div class="csl-bib-body">
   <div class="csl-entry"><a id="citeproc_bib_item_1"></a>Irmler, Andreas, Alejandro Gallo, and Andreas Grüneis. 2021. “Focal-Point Approach with Pair-Specific Cusp Correction for Coupled-Cluster Theory.” <i>The Journal of Chemical Physics</i> 154 (June): 234103. doi:<a href="https://doi.org/10.1063/5.0050054">10.1063/5.0050054</a>.</div>
@@ -726,7 +727,7 @@ was kept almost constant at a value of around 3.5.
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2025-08-21 Thu 12:24</p>
+<p class="date">Created: 2026-12-27 Sun 10:11</p>
 </div>
 </body>
 </html>

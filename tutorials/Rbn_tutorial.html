@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2025-08-21 Thu 12:24 -->
+<!-- 2026-12-27 Sun 10:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How to run Cc4s calculations?</title>
@@ -56,6 +56,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -70,7 +71,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -303,11 +304,11 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgdb95491"><b>Step 1</b>: Coupled cluster singles and doubles theory calculations</a></li>
-<li><a href="#org464cb71"><b>Step 2</b>: Perturbative triples calculations</a></li>
-<li><a href="#org94d186e"><b>Step 3</b>: Basis-set incompleteness error correction</a></li>
-<li><a href="#org87a6c98"><b>Step 4</b>: Finite-size correction</a></li>
-<li><a href="#orge37ff92"><b>Final energy</b></a></li>
+<li><a href="#org8db8a3d"><b>Step 1</b>: Coupled cluster singles and doubles theory calculations</a></li>
+<li><a href="#org2abf9a2"><b>Step 2</b>: Perturbative triples calculations</a></li>
+<li><a href="#org8b2392c"><b>Step 3</b>: Basis-set incompleteness error correction</a></li>
+<li><a href="#orgd3c13ef"><b>Step 4</b>: Finite-size correction</a></li>
+<li><a href="#org120707f"><b>Final energy</b></a></li>
 </ul>
 </div>
 </div>
@@ -352,9 +353,9 @@ For the following example we assume that all input files listed above and the <c
 are located in the same directory.
 The <code>cc4s.in</code> YAML input file is described in the following section in detail.
 </p>
-<div id="outline-container-orgdb95491" class="outline-2">
-<h2 id="orgdb95491"><a href="#orgdb95491"><b>Step 1</b>: Coupled cluster singles and doubles theory calculations</a></h2>
-<div class="outline-text-2" id="text-orgdb95491">
+<div id="outline-container-org8db8a3d" class="outline-2">
+<h2 id="org8db8a3d"><a href="#org8db8a3d"><b>Step 1</b>: Coupled cluster singles and doubles theory calculations</a></h2>
+<div class="outline-text-2" id="text-org8db8a3d">
 <p>
 We start this tutorial by taking the first steps in <code>Cc4s</code> needed to compute the CCSD correlation energy.
 For this purpose essential data files have to be read from disk using the <code>Read</code> algorithm.
@@ -362,12 +363,12 @@ This aglorithm can be executed employing the following  <code>cc4s.in</code> YAM
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: Read
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: Read
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">fileName</span>: <span style="color: #50a14f;">"CoulombVertex.yaml"</span>
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">destination</span>: CoulombVertex
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -385,12 +386,12 @@ In addition, we use <code>Cc4s</code> to read the <b>EigenEnergies.yaml</b> and
 <b>EigenEnergies.elements</b> files by including the following <a href="../algorithms/Read.html#ID-Read">Read</a> call in <code>cc4s.in</code>
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: Read
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: Read
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">fileName</span>: <span style="color: #50a14f;">"EigenEnergies.yaml"</span>
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">destination</span>: EigenEnergies
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -402,7 +403,7 @@ tensors in <code>Cc4s</code> and prepare them for coupled-cluster calculations. 
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: DefineHolesAndParticles
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: DefineHolesAndParticles
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">eigenEnergies</span>: EigenEnergies
   <span style="color: #8b4513;">out</span>:
@@ -414,7 +415,7 @@ tensors in <code>Cc4s</code> and prepare them for coupled-cluster calculations. 
     <span style="color: #8b4513;">operator</span>: CoulombVertex
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">slicedOperator</span>: CoulombVertex
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -427,12 +428,12 @@ Using these outputs, we call the <a href="../algorithms/VertexCoulombIntegrals.h
 algorithm by including the following paragraph in the  <code>cc4s.in</code> file
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: VertexCoulombIntegrals
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: VertexCoulombIntegrals
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">slicedCoulombVertex</span>: CoulombVertex
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">coulombIntegrals</span>: CoulombIntegrals
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -441,7 +442,7 @@ The <a href="../algorithms/VertexCoulombIntegrals.html#ID-VertexCoulombIntegrals
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: CoupledCluster
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: CoupledCluster
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">method</span>: Ccsd
     <span style="color: #8b4513;">integralsSliceSize</span>: 100
@@ -456,7 +457,7 @@ The <a href="../algorithms/VertexCoulombIntegrals.html#ID-VertexCoulombIntegrals
       <span style="color: #8b4513;">maxResidua</span>: 5
   <span style="color: #8b4513;">out</span>:
     <span style="color: #8b4513;">amplitudes</span>: Amplitudes
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -464,8 +465,8 @@ If all code blocks given above are included in the <code>cc4s.in</code> file and
 <code>Cc4s</code> can be called by typing the following command in the terminal:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">mpirun -np 48 Cc4s -i cc4s.in
-</pre>
+<pre class="src src-sh"><code>mpirun -np 48 Cc4s -i cc4s.in
+</code></pre>
 </div>
 <p>
 In the present example we run the calculations in parallel using 48 compute cores.
@@ -475,7 +476,7 @@ In the present example we run the calculations in parallel using 48 compute core
 If all algorithms work successfully, the following output stream will appear on the terminal
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">
+<pre class="src src-sh"><code>
                 __ __      
      __________/ // / _____
     / ___/ ___/ // /_/ ___/
@@ -542,7 +543,7 @@ realtime 8.742863556 s
 --
 total realtime: 8.873855540 s
 total operations: 2267.4 GFLOPS, speed: 5.3 GFLOPS/s/core
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -551,7 +552,7 @@ directly from the standard output stream or the <code>cc4s.out.yaml</code> YAML 
 as the correlation energy. The corresponding block of <code>cc4s.out.yaml</code> reads
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">    <span style="color: #8b4513;">name</span>: CoupledCluster
+<pre class="src src-yaml"><code>    <span style="color: #8b4513;">name</span>: CoupledCluster
     <span style="color: #8b4513;">out</span>:
       <span style="color: #8b4513;">amplitudes</span>: 0x1ad98b8
       <span style="color: #8b4513;">convergenceReached</span>: 1
@@ -562,7 +563,7 @@ as the correlation energy. The corresponding block of <code>cc4s.out.yaml</code>
         <span style="color: #8b4513;">secondOrder</span>: -24.360504309639897
         <span style="color: #8b4513;">unit</span>: 0.036749322175638754
     <span style="color: #8b4513;">realtime</span>: 8.742863556
-</pre>
+</code></pre>
 </div>
 <p>
 Note that the energies are given in units of eV for the present system. The energy units are defined by
@@ -570,9 +571,9 @@ input files and always correspond to eV in the case of input files generated by 
 </p>
 </div>
 </div>
-<div id="outline-container-org464cb71" class="outline-2">
-<h2 id="org464cb71"><a href="#org464cb71"><b>Step 2</b>: Perturbative triples calculations</a></h2>
-<div class="outline-text-2" id="text-org464cb71">
+<div id="outline-container-org2abf9a2" class="outline-2">
+<h2 id="org2abf9a2"><a href="#org2abf9a2"><b>Step 2</b>: Perturbative triples calculations</a></h2>
+<div class="outline-text-2" id="text-org2abf9a2">
 <p>
 We now proceed with the CCSD(T) energy calculation and seek to compute the (T) contribution,
 which has to be added to the CCSD correlation energy contribution estimated in the
@@ -585,14 +586,14 @@ correlation energy contribution and is called from the <code>cc4s.in</code> file
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: PerturbativeTriples
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: PerturbativeTriples
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">slicedEigenEnergies</span>: EigenEnergies
     <span style="color: #8b4513;">amplitudes</span>: Amplitudes
     <span style="color: #8b4513;">coulombIntegrals</span>: CoulombIntegrals
   <span style="color: #8b4513;">out</span>:
     {}
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -603,7 +604,7 @@ If we append the above code block to the <code>cc4s.in</code> file described in 
 the following additional standard output stream should appear.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">step: 7, PerturbativeTriples
+<pre class="src src-sh"><code>step: 7, PerturbativeTriples
 <span style="color: #0184bc;">Progress</span>(%)  <span style="color: #a626a4;">time</span>(s)   GFLOP/s      
 1            0         4.269        
 10           0         5.763        
@@ -619,7 +620,7 @@ the following additional standard output stream should appear.
 (T) correlation energy:      -0.822530510989498
 realtime 2.547204125 s
 --
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -628,19 +629,19 @@ directly from the standard output stream or the <code>cc4s.out.yaml</code> YAML 
 as the correlation energy contribution. The corresponding block of <code>cc4s.out.yaml</code> reads
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">    <span style="color: #8b4513;">name</span>: PerturbativeTriples
+<pre class="src src-yaml"><code>    <span style="color: #8b4513;">name</span>: PerturbativeTriples
     <span style="color: #8b4513;">out</span>:
       <span style="color: #8b4513;">energy</span>:
         <span style="color: #8b4513;">correlation</span>: -0.82253051098949848
         <span style="color: #8b4513;">unit</span>: 0.036749322175638782
     <span style="color: #8b4513;">realtime</span>: 2.547204125
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org94d186e" class="outline-2">
-<h2 id="org94d186e"><a href="#org94d186e"><b>Step 3</b>: Basis-set incompleteness error correction</a></h2>
-<div class="outline-text-2" id="text-org94d186e">
+<div id="outline-container-org8b2392c" class="outline-2">
+<h2 id="org8b2392c"><a href="#org8b2392c"><b>Step 3</b>: Basis-set incompleteness error correction</a></h2>
+<div class="outline-text-2" id="text-org8b2392c">
 <p>
 We note that in the present case, the CCSD correlation energy is computed using a set of truncated
 approximate natural orbitals. Increasing this basis set size yields correlation energies that
@@ -657,7 +658,7 @@ Reading the corresponding input files and calling the
 following code block in <code>cc4s.in</code>
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: Read
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: Read
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">fileName</span>: <span style="color: #50a14f;">"DeltaIntegralsHH.yaml"</span>
   <span style="color: #8b4513;">out</span>:
@@ -685,7 +686,7 @@ following code block in <code>cc4s.in</code>
     <span style="color: #8b4513;">deltaIntegralsPPHH</span>: DeltaIntegrals
   <span style="color: #8b4513;">out</span>:
     {}
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -693,7 +694,7 @@ Appending the code block above to the <code>cc4s.in</code> file described in all
 yields the following additional standard output stream.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">step: 8, Read
+<pre class="src src-sh"><code>step: 8, Read
 Reading from binary file DeltaIntegralsHH.elements
 realtime 0.008716583 s
 --
@@ -709,7 +710,7 @@ step: 11, BasisSetCorrection
 Ccsd-Bsie energy correction:      -5.2998024502
 realtime 0.079391342 s
 --
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -718,7 +719,7 @@ directly from the standard output stream or the <code>cc4s.out.yaml</code> file,
 as the correction. The corresponding block of <code>cc4s.out.yaml</code> reads
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">    <span style="color: #8b4513;">name</span>: BasisSetCorrection
+<pre class="src src-yaml"><code>    <span style="color: #8b4513;">name</span>: BasisSetCorrection
     <span style="color: #8b4513;">out</span>:
       <span style="color: #8b4513;">energy</span>:
         <span style="color: #8b4513;">correction</span>: -5.2998024502064709
@@ -727,13 +728,13 @@ as the correction. The corresponding block of <code>cc4s.out.yaml</code> reads
         <span style="color: #8b4513;">uncorrectedCorrelation</span>: -25.445624886202786
         <span style="color: #8b4513;">unit</span>: 0.036749322175638782
     <span style="color: #8b4513;">realtime</span>: 0.079391342
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org87a6c98" class="outline-2">
-<h2 id="org87a6c98"><a href="#org87a6c98"><b>Step 4</b>: Finite-size correction</a></h2>
-<div class="outline-text-2" id="text-org87a6c98">
+<div id="outline-container-orgd3c13ef" class="outline-2">
+<h2 id="orgd3c13ef"><a href="#orgd3c13ef"><b>Step 4</b>: Finite-size correction</a></h2>
+<div class="outline-text-2" id="text-orgd3c13ef">
 <p>
 In the present example the CCSD correlation energy is computed for a finite periodic simulation cell.
 Increasing the size of the employed periodic simulation cell
@@ -752,7 +753,7 @@ Reading the corresponding input files and calling the
 algorithm is achieved using the following code block in <code>cc4s.in</code>
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">- <span style="color: #8b4513;">name</span>: Read
+<pre class="src src-yaml"><code>- <span style="color: #8b4513;">name</span>: Read
   <span style="color: #8b4513;">in</span>:
     <span style="color: #8b4513;">fileName</span>: <span style="color: #50a14f;">"CoulombVertexSingularVectors.yaml"</span>
   <span style="color: #8b4513;">out</span>:
@@ -781,7 +782,7 @@ algorithm is achieved using the following code block in <code>cc4s.in</code>
     <span style="color: #8b4513;">corrected</span>: Corrected
     <span style="color: #8b4513;">uncorrected</span>: Uncorrected
     <span style="color: #8b4513;">transitionStructureFactor</span>: SF
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -789,7 +790,7 @@ Appending the code block above to the <code>cc4s.in</code> file described in all
 yields the following additional standard output stream.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">step: 12, Read
+<pre class="src src-sh"><code>step: 12, Read
 Reading from binary file CoulombVertexSingularVectors.elements
 realtime 0.015900868 s
 --
@@ -805,7 +806,7 @@ step: 15, FiniteSizeCorrection
 Finite-size energy correction:    -1.1152868081
 realtime 0.363875546 s
 --
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -814,7 +815,7 @@ directly from the standard output stream or the <code>cc4s.out.yaml</code> file,
 as the correction. The corresponding block of <code>cc4s.out.yaml</code> reads
 </p>
 <div class="org-src-container">
-<pre class="src src-yaml">    <span style="color: #8b4513;">name</span>: FiniteSizeCorrection
+<pre class="src src-yaml"><code>    <span style="color: #8b4513;">name</span>: FiniteSizeCorrection
     <span style="color: #8b4513;">out</span>:
       <span style="color: #8b4513;">energy</span>:
         <span style="color: #8b4513;">corrected</span>: -26.560663044130632
@@ -823,20 +824,20 @@ as the correction. The corresponding block of <code>cc4s.out.yaml</code> reads
         <span style="color: #8b4513;">unit</span>: 0.03674932217686841
       <span style="color: #8b4513;">transitionStructureFactor</span>: 0x2cb2f18
     <span style="color: #8b4513;">realtime</span>: 0.363875546
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orge37ff92" class="outline-2">
-<h2 id="orge37ff92"><a href="#orge37ff92"><b>Final energy</b></a></h2>
-<div class="outline-text-2" id="text-orge37ff92">
+<div id="outline-container-org120707f" class="outline-2">
+<h2 id="org120707f"><a href="#org120707f"><b>Final energy</b></a></h2>
+<div class="outline-text-2" id="text-org120707f">
 <p>
 We now discuss how to combine all energy contributions from above to obtain the final estimate of the
 ground state energy in the thermodynamic and complete basis-set limit.
 The table below summarizes all computed ground state energy contributions for the present example.
 </p>
 
-<table id="org9b08c7a" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="orgd10c987" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> Ground state energy summary for present example. All energies in eV.</caption>
 
 <colgroup>
@@ -852,7 +853,7 @@ The table below summarizes all computed ground state energy contributions for th
 </thead>
 <tbody>
 <tr>
-<td class="org-left">Hartree&#x2013;Fock</td>
+<td class="org-left">Hartree&ndash;Fock</td>
 <td class="org-right">-116.426066</td>
 </tr>
 
@@ -885,15 +886,15 @@ The table below summarizes all computed ground state energy contributions for th
 </table>
 
 <p>
-Please note that the Hartree&#x2013;Fock energy contribution was obtained using a preceeding <code>VASP</code> calculation. We recommend to
-converge the Hartree&#x2013;Fock energy contribution to the thermodynamic limit separately using denser \(k\) -meshes.
+Please note that the Hartree&ndash;Fock energy contribution was obtained using a preceeding <code>VASP</code> calculation. We recommend to
+converge the Hartree&ndash;Fock energy contribution to the thermodynamic limit separately using denser \(k\) -meshes.
 The final <code>CCSD(T) energy + corrections</code> value can be used to study all accessible physical properties of interest.
 </p>
 </div>
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2025-08-21 Thu 12:24</p>
+<p class="date">Created: 2026-12-27 Sun 10:11</p>
 </div>
 </body>
 </html>

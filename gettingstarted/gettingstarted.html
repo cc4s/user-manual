@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2025-08-21 Thu 12:24 -->
+<!-- 2026-12-27 Sun 10:11 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Getting Started</title>
@@ -56,6 +56,7 @@
   pre.src-asymptote:before { content: 'Asymptote'; }
   pre.src-awk:before { content: 'Awk'; }
   pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-c:before { content: 'C'; }
   pre.src-C:before { content: 'C'; }
   /* pre.src-C++ doesn't work in CSS */
   pre.src-clojure:before { content: 'Clojure'; }
@@ -70,7 +71,7 @@
   pre.src-haskell:before { content: 'Haskell'; }
   pre.src-hledger:before { content: 'hledger'; }
   pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
+  pre.src-js:before { content: 'JavaScript'; }
   pre.src-latex:before { content: 'LaTeX'; }
   pre.src-ledger:before { content: 'Ledger'; }
   pre.src-lisp:before { content: 'Lisp'; }
@@ -271,32 +272,32 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9b124eb">1. Download the code</a></li>
-<li><a href="#orgd803ac5">2. Compilation</a></li>
-<li><a href="#orgf25b470">3. Running tests</a>
+<li><a href="#org500dc56">1. Download the code</a></li>
+<li><a href="#org18f712a">2. Compilation</a></li>
+<li><a href="#org9bdc464">3. Running tests</a>
 <ul>
-<li><a href="#org209fa81">3.1. Quick start</a>
+<li><a href="#org44b0488">3.1. Quick start</a>
 <ul>
-<li><a href="#orgcca6b15">3.1.1. Python Dependencies</a></li>
+<li><a href="#org4be5f3c">3.1.1. Python Dependencies</a></li>
 </ul>
 </li>
-<li><a href="#orgb12535c">3.2. Test failed, what now?</a></li>
-<li><a href="#org3fb0951">3.3. Running additional tests</a></li>
-<li><a href="#orge966da3">3.4. Fetching data in network-constrained environments</a></li>
+<li><a href="#org77fc695">3.2. Test failed, what now?</a></li>
+<li><a href="#org5bf5e55">3.3. Running additional tests</a></li>
+<li><a href="#org6dde735">3.4. Fetching data in network-constrained environments</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9b124eb" class="outline-2">
-<h2 id="org9b124eb"><span class="section-number-2">1.</span> <a href="#org9b124eb">Download the code</a></h2>
+<div id="outline-container-org500dc56" class="outline-2">
+<h2 id="org500dc56"><span class="section-number-2">1.</span> <a href="#org500dc56">Download the code</a></h2>
 <div class="outline-text-2" id="text-1">
 <p>
 You can download the CC4S code by typing
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">  git clone https://gitlab.cc4s.org/cc4s/cc4s.git
-</pre>
+<pre class="src src-sh"><code>  git clone https://gitlab.cc4s.org/cc4s/cc4s.git
+</code></pre>
 </div>
 
 <p>
@@ -304,8 +305,8 @@ This will create a new folder named ./cc4s/ where the complete source code will 
 </p>
 </div>
 </div>
-<div id="outline-container-orgd803ac5" class="outline-2">
-<h2 id="orgd803ac5"><span class="section-number-2">2.</span> <a href="#orgd803ac5">Compilation</a></h2>
+<div id="outline-container-org18f712a" class="outline-2">
+<h2 id="org18f712a"><span class="section-number-2">2.</span> <a href="#org18f712a">Compilation</a></h2>
 <div class="outline-text-2" id="text-2">
 <p>
 Building the CC4S binary is done in two steps.
@@ -316,8 +317,8 @@ In the first step, the external libraries employed by CC4S need to be built.
 This is done by typing
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">  make <span style="color: #8b4513;">CONFIG</span>=&lt;config&gt; extern
-</pre>
+<pre class="src src-sh"><code>  make <span style="color: #8b4513;">CONFIG</span>=&lt;config&gt; extern
+</code></pre>
 </div>
 <p>
 in the main directory.
@@ -328,8 +329,8 @@ In the second step, the CC4S code is built.
 This is done by typing
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">  make <span style="color: #8b4513;">CONFIG</span>=&lt;config&gt;
-</pre>
+<pre class="src src-sh"><code>  make <span style="color: #8b4513;">CONFIG</span>=&lt;config&gt;
+</code></pre>
 </div>
 <p>
 in the main directory.
@@ -344,21 +345,21 @@ folder.
 Building the code using the Intel compiler and Intel MPI library is done by typing
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">  make <span style="color: #8b4513;">CONFIG</span>=icc-mkl-impi extern
+<pre class="src src-sh"><code>  make <span style="color: #8b4513;">CONFIG</span>=icc-mkl-impi extern
   make <span style="color: #8b4513;">CONFIG</span>=icc-mkl-impi
-</pre>
+</code></pre>
 </div>
 <p>
 in the main directory.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf25b470" class="outline-2">
-<h2 id="orgf25b470"><span class="section-number-2">3.</span> <a href="#orgf25b470">Running tests</a></h2>
+<div id="outline-container-org9bdc464" class="outline-2">
+<h2 id="org9bdc464"><span class="section-number-2">3.</span> <a href="#org9bdc464">Running tests</a></h2>
 <div class="outline-text-2" id="text-3">
 </div>
-<div id="outline-container-org209fa81" class="outline-3">
-<h3 id="org209fa81"><span class="section-number-3">3.1.</span> <a href="#org209fa81">Quick start</a></h3>
+<div id="outline-container-org44b0488" class="outline-3">
+<h3 id="org44b0488"><span class="section-number-3">3.1.</span> <a href="#org44b0488">Quick start</a></h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 You can test your CC4S binary for a set of test systems.
@@ -373,8 +374,8 @@ After having built your binary with the configuration
 </p>
 
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">make -C test run CONFIG=&lt;CONFIG&gt; CC4S_RUN='mpirun -np 48 ${CC4S_PATH}'
-</pre>
+<pre class="src src-emacs-lisp"><code>make -C test run CONFIG=&lt;CONFIG&gt; CC4S_RUN='mpirun -np 48 ${CC4S_PATH}'
+</code></pre>
 </div>
 
 <p>
@@ -382,12 +383,12 @@ You can also run the post-processing step of the tests separately
 by doing
 </p>
 <div class="org-src-container">
-<pre class="src src-emacs-lisp">make -C test check CONFIG=&lt;CONFIG&gt; CC4S_RUN='mpirun -np 48 ${CC4S_PATH}'
-</pre>
+<pre class="src src-emacs-lisp"><code>make -C test check CONFIG=&lt;CONFIG&gt; CC4S_RUN='mpirun -np 48 ${CC4S_PATH}'
+</code></pre>
 </div>
 </div>
-<div id="outline-container-orgcca6b15" class="outline-4">
-<h4 id="orgcca6b15"><span class="section-number-4">3.1.1.</span> <a href="#orgcca6b15">Python Dependencies</a></h4>
+<div id="outline-container-org4be5f3c" class="outline-4">
+<h4 id="org4be5f3c"><span class="section-number-4">3.1.1.</span> <a href="#org4be5f3c">Python Dependencies</a></h4>
 <div class="outline-text-4" id="text-3-1-1">
 <p>
 Please note that <code>testis.py</code> depends on <code>python3.3</code> or newer.
@@ -399,15 +400,15 @@ to have the <code>pyyaml</code> python package installed.
 You can install the package locally by issuing the command
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">pip3 install --user pyyaml
-</pre>
+<pre class="src src-sh"><code>pip3 install --user pyyaml
+</code></pre>
 </div>
 <p>
 or globally by
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">sudo pip3 install pyyaml
-</pre>
+<pre class="src src-sh"><code>sudo pip3 install pyyaml
+</code></pre>
 </div>
 
 <p>
@@ -417,8 +418,8 @@ your system administrator.
 </div>
 </div>
 </div>
-<div id="outline-container-orgb12535c" class="outline-3">
-<h3 id="orgb12535c"><span class="section-number-3">3.2.</span> <a href="#orgb12535c">Test failed, what now?</a></h3>
+<div id="outline-container-org77fc695" class="outline-3">
+<h3 id="org77fc695"><span class="section-number-3">3.2.</span> <a href="#org77fc695">Test failed, what now?</a></h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 If a test failed, you can go to the directory
@@ -436,13 +437,13 @@ Importantly, also a link to the used binary should be found there,
 the test with
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">mpirun -np &lt;number-of-processes&gt; ./Cc4s
-</pre>
+<pre class="src src-sh"><code>mpirun -np &lt;number-of-processes&gt; ./Cc4s
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-org3fb0951" class="outline-3">
-<h3 id="org3fb0951"><span class="section-number-3">3.3.</span> <a href="#org3fb0951">Running additional tests</a></h3>
+<div id="outline-container-org5bf5e55" class="outline-3">
+<h3 id="org5bf5e55"><span class="section-number-3">3.3.</span> <a href="#org5bf5e55">Running additional tests</a></h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Every test in <code>cc4s</code> has some tags assigned to it.
@@ -458,13 +459,13 @@ tagged as <code>essential</code> and <code>ccsd</code>, you can issue
 the following command
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">make -C test <span style="color: #8b4513;">CONFIG</span>=&lt;CONFIG&gt; run <span style="color: #8b4513;">TAGS</span>=<span style="color: #50a14f;">"essential ccsd"</span>
-</pre>
+<pre class="src src-sh"><code>make -C test <span style="color: #8b4513;">CONFIG</span>=&lt;CONFIG&gt; run <span style="color: #8b4513;">TAGS</span>=<span style="color: #50a14f;">"essential ccsd"</span>
+</code></pre>
 </div>
 </div>
 </div>
-<div id="outline-container-orge966da3" class="outline-3">
-<h3 id="orge966da3"><span class="section-number-3">3.4.</span> <a href="#orge966da3">Fetching data in network-constrained environments</a></h3>
+<div id="outline-container-org6dde735" class="outline-3">
+<h3 id="org6dde735"><span class="section-number-3">3.4.</span> <a href="#org6dde735">Fetching data in network-constrained environments</a></h3>
 <div class="outline-text-3" id="text-3-4">
 <p>
 Some tests depend on dependencies such as coulomb integrals
@@ -484,8 +485,8 @@ and then <code>scp</code> it to the respective cluster.
 In the root directory you can issue the <code>make</code> command
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">make -C test data
-</pre>
+<pre class="src src-sh"><code>make -C test data
+</code></pre>
 </div>
 
 <p>
@@ -494,15 +495,15 @@ data for the tests.
 You can then copy this folder to the required computer
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">scp -r test/testis-store user@remote-computer:path/to/cc4s/test/
-</pre>
+<pre class="src src-sh"><code>scp -r test/testis-store user@remote-computer:path/to/cc4s/test/
+</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2025-08-21 Thu 12:24</p>
+<p class="date">Created: 2026-12-27 Sun 10:11</p>
 </div>
 </body>
 </html>
